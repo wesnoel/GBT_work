@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotel name typeahead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header class="eg-header"><div class="in"><a class="logo" href="index.html"><small>GBT</small><b>Egencia</b></a><nav><span>Flights</span><span class="on">Hotels</span><span>Cars</span><span>Trips</span></nav></div></header>
+<main class="wrap">
+<span class="tag dark">Egencia project</span>
+<h1 style="margin-top:12px">Hotel name typeahead</h1>
+<p class="lede">When someone types “Hilton” in the Hotel name filter, the list shows 7 or 8 hotels and buries the “Search for” row at the bottom. People who want every Hilton in the list and on the map have to scroll to find the way to get it. These wireframes move that row to the top and explore three ways to go further.</p>
+<div class="meta"><span><b>Scope</b> Filter bar and typeahead only</span><span><b>Fidelity</b> Low fidelity, grayscale, clickable</span><span><b>Source</b> Live site screenshots and markup</span><span><b>Status</b> Draft for review</span></div>
+<p class="label">Interaction concepts</p>
+<div class="grid">
+ <a class="card" href="concept-a-search-first.html"><span class="num">01 · Recommended</span>
+  <div class="thumb"><i class="hl l"></i><i class="m"></i><i class="m"></i><i class="s"></i></div>
+  <h3>Search term first</h3><p>The “Search for” row moves to the top with a hotel count and is selected by default. Includes a Current vs Proposed toggle.</p><span class="go">Open wireframe →</span></a>
+ <a class="card" href="concept-b-live-preview.html"><span class="num">02 · Idea</span>
+  <div class="thumb"><i class="hl l"></i><i class="m"></i><i class="s"></i><i class="l" style="background:var(--n300)"></i></div>
+  <h3>Live preview</h3><p>Results and map update as you type, and the button reads “Show 23 hotels”.</p><span class="go">Open wireframe →</span></a>
+ <a class="card" href="concept-c-brand-aware.html"><span class="num">03 · Idea</span>
+  <div class="thumb"><i class="hl l"></i><i class="s" style="width:30%;background:var(--n500)"></i><i class="m"></i><i class="m"></i></div>
+  <h3>Brand aware</h3><p>Matches the brand family, so Hampton and Embassy Suites count as Hilton. Narrow by sub-brand with chips.</p><span class="go">Open wireframe →</span></a>
+ <a class="card" href="concept-d-multi-select.html"><span class="num">04 · Idea</span>
+  <div class="thumb"><i class="s" style="width:30%;background:var(--n500)"></i><i class="hl l"></i><i class="m"></i><i class="s"></i></div>
+  <h3>Multi select and recents</h3><p>Terms and hotels become removable tokens. The empty state shows recent searches.</p><span class="go">Open wireframe →</span></a>
+</div>
+<section class="notes"><p class="label">Decisions applied here</p>
+<p>Search row first, always, with a count. It is the default selection, so Enter applies the whole term. A hotel in the list is a shortcut to one property and applies on click. The list stays capped at 8 and says how many it is hiding. Concepts 02 to 04 build on 01, so they can ship in stages.</p>
+<p>Full reasoning and open questions are in <a href="design-decisions.md">design-decisions.md</a>.</p></section>
+</main></body></html>

@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search term first | Hotel name typeahead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header class="eg-header"><div class="in"><a class="logo" href="index.html"><small>GBT</small><b>Egencia</b></a><nav><span>Flights</span><span class="on">Hotels</span><span>Cars</span><span>Trips</span></nav></div></header>
+<main class="wrap">
+<div class="crumb"><a href="index.html">← Hotel name typeahead</a><span>/</span><span>01 Search term first</span></div>
+<div style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><span class="tag dark">Recommended</span><span class="tag">Low fidelity, grayscale</span></div>
+<h1>Search term first</h1><p class="lede">The smallest change that fixes the problem. The row that searches for exactly what you typed moves to the top of the list, shows how many hotels it will return, and is selected by default so Enter does the right thing.</p>
+<div class="split">
+<section class="stage" aria-label="Filter bar wireframe">
+ <div class="stage-top"><span class="muted">Hotels in Chicago, IL · Mar 9 to Mar 12</span><div class="seg" role="group" aria-label="Compare versions"><button id="m-cur" aria-pressed="false">Current: search last</button><button id="m-new" aria-pressed="true">Proposed: search first</button></div></div>
+ <div class="filterbar" id="fbar">
+  <button class="pill" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>Hotel rating<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
+  <div class="anchor" id="ta">
+   <button class="pill" id="ta-pill" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ta-pop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/></svg><span id="ta-pill-label">Hotel name</span><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></span></button>
+   <div class="popover" id="ta-pop" role="dialog" aria-label="Search by hotel name">
+    <div class="po-head"><h3>Search by hotel name</h3><button class="link" id="ta-clear" type="button">Clear</button></div>
+    <div class="po-field"><div class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span id="ta-tokens" style="display:none"></span><input id="ta-input" type="text" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="ta-list" aria-autocomplete="list" placeholder="Hotel name or brand" value="Hilton"><button class="clr" id="ta-x" type="button" aria-label="Clear search text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div></div>
+    <ul class="list" id="ta-list" role="listbox" aria-label="Suggestions"></ul>
+    <div class="po-foot"><button class="btn" id="ta-apply" type="button">Apply</button></div>
+   </div>
+  </div>
+  <button class="pill" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>Loyalty and brands<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
+  <button class="pill" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.9 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>Includes breakfast</button>
+  <span class="vdiv"></span>
+  <button class="pill sort" type="button">Recommended<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
+ </div>
+ <div class="strip" id="ta-strip"><div><b></b><p></p></div><div class="mini" id="ta-mini" aria-label="Map preview of matching hotels"></div></div>
+ <p class="ghost">Results list and map are out of scope. The strip above only shows what the filter would return.</p>
+</section>
+<aside class="side">
+ <div class="panel"><p class="label">Try this</p><div class="try"><button class="chipbtn" data-try="Hilton">Hilton</button><button class="chipbtn" data-try="Hyatt">Hyatt</button><button class="chipbtn" data-try="Hamp">Hamp</button><button class="chipbtn" data-try="Four Seasons">Four Seasons</button></div></div>
+ <div class="panel"><p class="label">What to look at</p><ul><li>Flip between Current and Proposed to compare the same list.</li><li>Enter applies the search term, because row one is selected by default.</li><li>The count tells you the list is a shortcut, not the full result.</li><li>Picking a single hotel still works and applies right away.</li><li>A footer line says how many matches the list is hiding.</li></ul></div>
+ <div class="panel"><p class="label">Open questions</p><ul><li>Should picking a hotel apply immediately, or fill the field and wait for Apply?</li><li>Is a minimum of 2 characters right before the search row appears?</li></ul></div>
+</aside></div></main>
+<script src="typeahead.js"></script>
+<script>
+const ta = Typeahead({"initial": "Hilton"});
+document.querySelectorAll('[data-try]').forEach(b=>b.addEventListener('click',()=>ta.setTerm(b.dataset.try)));
+const cur=document.getElementById('m-cur'),nw=document.getElementById('m-new');cur.onclick=()=>{ta.setSearchFirst(false);cur.setAttribute('aria-pressed',true);nw.setAttribute('aria-pressed',false)};nw.onclick=()=>{ta.setSearchFirst(true);nw.setAttribute('aria-pressed',true);cur.setAttribute('aria-pressed',false)};
+ta.open();
+</script></body></html>
