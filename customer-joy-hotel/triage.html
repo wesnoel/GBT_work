@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel triage table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="cj-bar"><div class="cj-bar-in"><a href="index.html">&larr; Customer Joy hotel quick wins</a><span>Triage of 36 register items</span></div></header>
+<main class="cj-wrap">
+  <h1 class="title">Hotel triage</h1>
+  <p class="lede">All 36 items from the Hotel team register, sorted into four buckets. Click a row for the reasoning and links. Filter, sort by any column, or export the table.</p>
+  <div class="ttools">
+    <div class="seg" id="seg" role="group" aria-label="Bucket">
+      <button type="button" data-b="all" aria-pressed="true">All (36)</button>
+      <button type="button" data-b="quick" aria-pressed="false">Quick win (4)</button>
+      <button type="button" data-b="check" aria-pressed="false">After one check (4)</button>
+      <button type="button" data-b="vet" aria-pressed="false">Needs vetting (15)</button>
+      <button type="button" data-b="nodesign" aria-pressed="false">Not a design fix (13)</button>
+    </div>
+    <input type="search" id="q" placeholder="Search ID or title" aria-label="Search">
+    <button class="btn sec" type="button" id="csv">Export CSV</button>
+  </div>
+  <div class="tbl-wrap">
+    <table class="tri">
+      <thead><tr>
+        <th data-k="rank">Rank</th><th data-k="id">ID</th><th data-k="title">Title</th><th data-k="touchpoint">Touchpoint</th><th data-k="readiness">Register readiness</th><th data-k="bucket">Triage</th><th>Concept</th>
+      </tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+  <p class="ev-src" style="margin-top:12px">Source: Customer-Joy-Master-Register-WorkingTeamTriage (Hotel Team).csv. Triage calls are a first pass from the register text, before reading the Slack threads. VOC items are customer survey themes. Triage is a recommendation for Product and Eng to confirm.</p>
+</main>
+<script src="triage-data.js"></script>
+<script>
+var LABEL = { quick: ['Quick win', 'q'], check: ['After one check', 'c'], vet: ['Needs vetting', 'v'], nodesign: ['Not a design fix', 'n'] };
+var bucket = 'all', term = '', sortKey = 'rank', dir = 1, openId = null;
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+function render() {
+  var rows = TRIAGE.filter(function (r) {
+    return (bucket === 'all' || r.bucket === bucket) && (!term || (r.id + ' ' + r.title).toLowerCase().indexOf(term) > -1);
+  }).sort(function (a, b) {
+    var x = a[sortKey], y = b[sortKey];
+    return (x > y ? 1 : x < y ? -1 : 0) * dir;
+  });
+  document.getElementById('body').innerHTML = rows.map(function (r) {
+    var l = LABEL[r.bucket];
+    var link = r.page ? '<a href="' + r.page + '">Open</a>' : '<span style="color:var(--ink-soft)">None</span>';
+    var s = '<tr class="row" tabindex="0" data-id="' + r.id + '" aria-expanded="' + (openId === r.id) + '"><td>' + r.rank + '</td><td class="id">' + r.id + '</td><td>' + esc(r.title) + '</td><td>' + esc(r.touchpoint) + '</td><td>' + esc(r.readiness) + '</td><td><span class="chip ' + l[1] + '">' + l[0] + '</span></td><td>' + link + '</td></tr>';
+    if (openId === r.id) {
+      s += '<tr class="detail"><td></td><td colspan="6"><div style="max-width:760px"><p style="color:var(--ink);font-weight:600">' + esc(r.why) + '</p><p style="margin-top:6px">Source: ' + esc(r.source) + ' &middot; Register route: ' + esc(r.route || 'none') + (r.related ? ' &middot; Related: ' + esc(r.related) : '') + (r.slack ? ' &middot; <a href="' + esc(r.slack) + '" target="_blank" rel="noopener">Open Slack thread</a>' : '') + '</p></div></td></tr>';
+    }
+    return s;
+  }).join('') || '<tr><td colspan="7" style="padding:24px;color:var(--ink-soft)">No items match.</td></tr>';
+  document.querySelectorAll('tr.row').forEach(function (tr) {
+    function t() { openId = openId === tr.dataset.id ? null : tr.dataset.id; render(); }
+    tr.addEventListener('click', function (e) { if (e.target.tagName !== 'A') t(); });
+    tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  });
+}
+document.querySelectorAll('#seg button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    bucket = b.dataset.b;
+    document.querySelectorAll('#seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    render();
+  });
+});
+document.getElementById('q').addEventListener('input', function (e) { term = e.target.value.toLowerCase(); render(); });
+document.querySelectorAll('th[data-k]').forEach(function (th) {
+  th.addEventListener('click', function () { dir = sortKey === th.dataset.k ? -dir : 1; sortKey = th.dataset.k; render(); });
+});
+document.getElementById('csv').addEventListener('click', function () {
+  var cols = ['rank', 'id', 'title', 'touchpoint', 'readiness', 'bucket', 'why', 'slack'];
+  var head = ['Rank', 'ID', 'Title', 'Touchpoint', 'Register readiness', 'Triage', 'Reasoning', 'Slack link'];
+  var lines = [head.join(',')].concat(TRIAGE.map(function (r) {
+    return cols.map(function (c) { var v = c === 'bucket' ? LABEL[r.bucket][0] : r[c]; return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
+  }));
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' }));
+  a.download = 'hotel-triage.csv'; a.click();
+});
+render();
+</script>
+</body>
+</html>

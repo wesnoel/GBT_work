@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SF-063 Brand filter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="cj-bar"><div class="cj-bar-in"><a href="index.html">&larr; Customer Joy hotel quick wins</a><span class="pending">Evidence screenshot pending</span></div></header>
+<main class="cj-wrap">
+  <div class="chips"><span class="chip">SF-063</span><span class="chip">Web</span><span class="chip">Hotel search and results</span><span class="chip q">Quick win: start now</span></div>
+  <h1 class="title">Make the brand filter easy to find</h1>
+  <p class="lede">A traveler wanted to search for Marriott to earn loyalty points. A Brands filter exists, but it sits deep inside "All filters" and is not labeled in the words travelers use. The concept moves it into the main filter bar and lets people search by brand or loyalty program.</p>
+
+  <section data-views data-mode="current">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="View"><button type="button" data-mode="current">Current experience</button><button type="button" data-mode="proposed">Proposed concept</button></div>
+      <span class="ctl" data-only="current">Try it: find "Marriott". Open <b>All filters</b>.</span>
+      <span class="ctl" data-only="proposed">Try it: open <b>Hotel brand</b> and type "bonvoy" or "hilton".</span>
+    </div>
+    <div class="stage">
+      <div class="stage-cap"><span data-only="current" class="tag-bad">Current</span><span data-only="proposed" class="tag-good">Proposed</span></div>
+      <div class="srp" style="max-width:900px">
+        <div class="srp-filters fbar-wrap" id="fbar"></div>
+        <div style="padding:0 16px 16px">
+          <div class="srp-count" id="count"></div>
+          <div class="srp-items" id="items" style="max-height:none"></div>
+        </div>
+      </div>
+      <p class="status-line" id="say" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <div id="evidence"></div>
+
+  <h2 class="sec">Notes for Product and Eng</h2>
+  <div class="notes">
+    <section class="note"><h3>What changes</h3><ul>
+      <li>"Hotel brand" becomes a primary pill next to Hotel rating, Price and Loyalty.</li>
+      <li>One search box matches brand, parent group and loyalty program, so "bonvoy" finds Marriott brands.</li>
+      <li>Choosing a group selects all its brands. Brands can still be picked one by one.</li>
+      <li>The selected state shows on the pill as "Hotel brand (2)".</li>
+    </ul></section>
+    <section class="note"><h3>Why it is low risk</h3><ul>
+      <li>The filter and its data already exist. This moves and relabels the entry point.</li>
+      <li>No change to how results are filtered or ranked.</li>
+    </ul></section>
+    <section class="note"><h3>Open questions</h3><ul>
+      <li>Label wording: "Hotel brand", "Hotel group" or "Chain". Worth a quick check with Product.</li>
+      <li>Does brand data include the parent group and loyalty program name, or only the brand? Search by program needs it.</li>
+      <li>How does this sit with the existing Loyalty filter, which also relates to points?</li>
+    </ul></section>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>
+document.getElementById('evidence').innerHTML = CJ.evidence('sf-063', 'https://longlakemanagement.slack.com/archives/C0BP5P22AMT/p1788361499314279', 'the traveler could not easily search for a group such as Marriott to earn loyalty points; a Brands filter exists, so the issue is discoverability and labeling.');
+var GROUPS = [
+  { g: 'Marriott Bonvoy', kw: 'marriott bonvoy', brands: [['Courtyard', 14], ['Residence Inn', 9], ['Sheraton', 6], ['Westin', 4], ['Fairfield Inn', 11]] },
+  { g: 'Hilton Honors', kw: 'hilton honors', brands: [['Hampton', 17], ['Hilton Garden Inn', 12], ['DoubleTree', 8], ['Embassy Suites', 5]] },
+  { g: 'IHG One Rewards', kw: 'ihg holiday inn one rewards', brands: [['Holiday Inn Express', 15], ['Crowne Plaza', 5], ['Kimpton', 3]] },
+  { g: 'World of Hyatt', kw: 'hyatt', brands: [['Hyatt Place', 7], ['Hyatt Regency', 4], ['Andaz', 2]] }
+];
+var TOTAL = 214, mode = 'current', sel = {}, panel = null, q = '';
+function count() { var n = 0; Object.keys(sel).forEach(function (k) { if (sel[k]) n += +k.split('|')[1]; }); return n; }
+function selected() { return Object.keys(sel).filter(function (k) { return sel[k]; }); }
+function results() {
+  var s = selected();
+  if (!s.length) return null;
+  return s.map(function (k) { return k.split('|')[0]; });
+}
+function chev() { return '<svg class="chev" viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'; }
+function renderBar() {
+  var n = selected().length, bar = document.getElementById('fbar');
+  var base = '<button class="pill" type="button" id="b-all">All filters ' + chev() + '</button><button class="pill" type="button">Includes breakfast</button><button class="pill" type="button">Hotel rating ' + chev() + '</button><button class="pill" type="button">Price ' + chev() + '</button><button class="pill" type="button">Loyalty ' + chev() + '</button>';
+  if (mode === 'proposed') base += '<button class="pill' + (n ? ' on' : '') + '" type="button" id="b-brand">Hotel brand' + (n ? ' (' + n + ')' : '') + ' ' + chev() + '</button>';
+  bar.innerHTML = base;
+  if (panel === 'all') {
+    bar.insertAdjacentHTML('beforeend', '<div class="allf" role="dialog" aria-label="All filters"><div class="accr">Neighborhood <span>+</span></div><div class="accr">Property type <span>+</span></div><div class="accr">Amenities <span>+</span></div><div class="accr">Room features <span>+</span></div><div class="accr">Guest rating <span>+</span></div><div class="accr">Cancellation <span>+</span></div><div class="accr">Payment <span>+</span></div><div class="accr">Accessibility <span>+</span></div><div class="accr hl">Brands <span>+</span></div></div>');
+  }
+  if (panel === 'brand') bar.insertAdjacentHTML('beforeend', popHtml());
+  var ba = document.getElementById('b-all'); if (ba) ba.addEventListener('click', function () { panel = panel === 'all' ? null : 'all'; q = ''; renderBar(); if (panel === 'all') document.getElementById('say').innerHTML = '<b>Current:</b> Brands is the ninth of nine collapsed sections. Scroll the panel to find it.'; });
+  var bb = document.getElementById('b-brand'); if (bb) bb.addEventListener('click', function () { panel = panel === 'brand' ? null : 'brand'; renderBar(); var s = document.getElementById('bs'); if (s) s.focus(); });
+  wirePop();
+}
+function popHtml() {
+  var term = q.trim().toLowerCase();
+  var html = '<div class="pop" role="dialog" aria-label="Hotel brand"><input type="search" id="bs" placeholder="Search brand or loyalty program, such as Marriott" value="' + q.replace(/"/g, '&quot;') + '" aria-label="Search brand or loyalty program"><div class="pop-list">';
+  var any = false;
+  GROUPS.forEach(function (G) {
+    var bs = G.brands.filter(function (b) { return !term || b[0].toLowerCase().indexOf(term) > -1 || G.kw.indexOf(term) > -1 || G.g.toLowerCase().indexOf(term) > -1; });
+    if (!bs.length) return; any = true;
+    var onCount = G.brands.filter(function (b) { return sel[b[0] + '|' + b[1]]; }).length;
+    html += '<div class="grp"><label><input type="checkbox" data-g="' + G.g + '"' + (onCount === G.brands.length ? ' checked' : '') + '><span class="gname">' + G.g + '</span><span class="count">' + G.brands.reduce(function (a, b) { return a + b[1]; }, 0) + '</span></label>';
+    bs.forEach(function (b) { html += '<label class="sub"><input type="checkbox" data-b="' + b[0] + '|' + b[1] + '"' + (sel[b[0] + '|' + b[1]] ? ' checked' : '') + '>' + b[0] + '<span class="count">' + b[1] + '</span></label>'; });
+    html += '</div>';
+  });
+  if (!any) html += '<p style="font-size:14px;color:var(--ink-soft);padding:8px 0">No brands match "' + q + '". Try the group name, such as Marriott.</p>';
+  html += '</div><div class="pop-foot"><button class="linkbtn" type="button" id="clr">Clear</button><button class="btn" type="button" id="done">Show ' + (count() || TOTAL) + ' hotels</button></div></div>';
+  return html;
+}
+function wirePop() {
+  var s = document.getElementById('bs');
+  if (s) s.addEventListener('input', function (e) { q = e.target.value; var pos = e.target.selectionStart; renderBar(); var n = document.getElementById('bs'); n.focus(); n.setSelectionRange(pos, pos); });
+  document.querySelectorAll('.pop [data-b]').forEach(function (c) { c.addEventListener('change', function () { sel[c.dataset.b] = c.checked; renderBar(); renderList(); }); });
+  document.querySelectorAll('.pop [data-g]').forEach(function (c) {
+    c.addEventListener('change', function () {
+      GROUPS.filter(function (G) { return G.g === c.dataset.g; })[0].brands.forEach(function (b) { sel[b[0] + '|' + b[1]] = c.checked; });
+      renderBar(); renderList();
+    });
+  });
+  var cl = document.getElementById('clr'); if (cl) cl.addEventListener('click', function () { sel = {}; renderBar(); renderList(); });
+  var dn = document.getElementById('done'); if (dn) dn.addEventListener('click', function () { panel = null; renderBar(); });
+}
+function renderList() {
+  var r = results(), items = document.getElementById('items');
+  var rows = CJ.hotels.slice(0, 40).filter(function (h) { return !r || r.some(function (b) { return h.name.indexOf(b) === 0 || h.name.indexOf(b.split(' ')[0]) === 0; }); }).slice(0, 5);
+  if (!rows.length) rows = CJ.hotels.slice(0, 3);
+  document.getElementById('count').innerHTML = 'Showing <b>' + (count() || TOTAL) + '</b> hotels' + (r ? ' in ' + selected().length + ' brand' + (selected().length > 1 ? 's' : '') : '');
+  items.innerHTML = rows.map(function (p) { return '<div class="hrow"><div class="th"></div><div><div class="nm">' + p.name + '</div><div class="mt">' + '&#9733;'.repeat(p.stars) + '</div></div><div class="pr"><b>$' + p.price + '</b><span>per night</span></div></div>'; }).join('');
+}
+CJ.views(function (m) { mode = m; panel = null; q = ''; sel = {}; document.getElementById('say').innerHTML = ''; renderBar(); renderList(); });
+</script>
+</body>
+</html>

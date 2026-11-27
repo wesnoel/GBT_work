@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Joy hotel quick wins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="cj-bar"><div class="cj-bar-in"><span style="font-weight:700">Customer Joy: Hotel team</span><span class="pending">Evidence screenshots pending</span></div></header>
+<main class="cj-wrap">
+  <div class="hero">
+    <div class="eyebrow">Egencia project</div>
+    <h1 class="title" style="font-size:40px;line-height:48px;letter-spacing:-1.5px">Hotel quick wins</h1>
+    <p class="lede">A triage of the 36 Hotel register items and interactive concepts for the ones we can start on now. Each concept lets you flip between the current experience and the proposed one, and lists what to confirm with Product and Eng.</p>
+    <div class="meta"><span><b>Source:</b> Customer Joy Master Register, Hotel team tab</span><span><b>Fidelity:</b> Low-fi, medium interactive</span><span><b>Status:</b> Draft for review</span></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>36</b><span>register items</span></div>
+    <div class="stat"><b style="color:var(--green-text)">4</b><span>quick wins to start now</span></div>
+    <div class="stat"><b style="color:var(--gold-text)">4</b><span>quick wins after one check</span></div>
+    <div class="stat"><b>28</b><span>need vetting, need a repro or are not design fixes</span></div>
+  </div>
+
+  <div class="callout"><b style="color:var(--ink)">About the "current experience" views.</b> They are rebuilt from the register descriptions, not captured from production. Each concept page has a slot for the real screenshot: save it as <code>assets/&lt;id&gt;-current.png</code> and it appears on reload. Each page also links to its Slack thread.</div>
+
+  <h2 class="sec">Triage</h2>
+  <div class="cards">
+    <a class="card" href="triage.html"><span class="num">All 36 items</span><h3>Triage table</h3><p>Every item sorted into quick win, after one check, needs vetting, or not a design fix. Filter, search, expand for reasoning, export to CSV.</p><span class="go">Open table &rarr;</span></a>
+    <a class="card" href="design-decisions.md"><span class="num">Decisions</span><h3>Design decisions and open questions</h3><p>The calls made in the concepts, why, and what Product and Eng need to confirm before the hackathon.</p><span class="go">Open notes &rarr;</span></a>
+  </div>
+
+  <h2 class="sec">Quick wins: start now</h2>
+  <div class="cards">
+    <a class="card" href="sf-046-map-refresh-loading.html"><span class="num">01 &middot; SF-046 &middot; Web</span><h3>Map refresh should not block the screen</h3><p>Replace the full-screen modal with the light spinner already used for filters. Compare both side by side.</p><span class="go">Open wireframe &rarr;</span></a>
+    <a class="card" href="sf-181-map-search-area.html"><span class="num">02 &middot; SF-181, 099 &middot; Web</span><h3>Make "Search this area" easy to find</h3><p>A persistent pill, a labeled "Search as I move the map" switch and an honest stale-results message on a draggable map.</p><span class="go">Open wireframe &rarr;</span></a>
+    <a class="card" href="sf-063-brand-filter.html"><span class="num">03 &middot; SF-063 &middot; Web</span><h3>Make the brand filter easy to find</h3><p>Move Brands into the main filter bar with one search across brand, group and loyalty program.</p><span class="go">Open wireframe &rarr;</span></a>
+    <a class="card" href="sf-016-map-type.html"><span class="num">04 &middot; SF-016 &middot; Web</span><h3>One type scale for the hotel map</h3><p>Six map elements mapped to three Egencia type tokens, with an on-map token overlay.</p><span class="go">Open spec &rarr;</span></a>
+  </div>
+
+  <h2 class="sec">Quick wins: after one check</h2>
+  <div class="cards">
+    <a class="card" href="sf-193-rate-order.html"><span class="num">05 &middot; SF-193 &middot; Web</span><h3>Show the best Egencia rate first</h3><p>Two options: reorder with a "Best value" tag, or tag only. A ranking rule you can stress with three scenarios.</p><span class="go">Open wireframe &rarr;</span></a>
+    <a class="card" href="sf-120-rate-names.html"><span class="num">06 &middot; SF-120, 123 &middot; Web</span><h3>Clear rate and room names</h3><p>Raw supplier text becomes a plain room name, fact chips and a labeled rate, with the original one click away. Includes a fallback for raw-text-only data.</p><span class="go">Open wireframe &rarr;</span></a>
+  </div>
+
+  <h2 class="sec">On hold: needs a repro</h2>
+  <div class="cards">
+    <a class="card" href="sf-003-mobile-price.html"><span class="num">On hold &middot; SF-003 &middot; Mobile app</span><h3>Mobile prices are truncated (not reproduced)</h3><p>The mobile web list shows prices untruncated. Concept is ready if the native app reproduces it. See the check on the page.</p><span class="go">Open wireframe &rarr;</span></a>
+  </div>
+
+  <div class="callout">Triage calls are a first pass from the register text. They have not been checked against the Slack threads, and the sizing needs Eng confirmation. SF-099 is covered by concept 02. SF-123 is covered by concept 06.</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SF-046 Map refresh loading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="cj-bar"><div class="cj-bar-in"><a href="index.html">&larr; Customer Joy hotel quick wins</a><span class="pending">Evidence screenshot pending</span></div></header>
+<main class="cj-wrap">
+  <div class="chips"><span class="chip">SF-046</span><span class="chip">Web</span><span class="chip">Hotel search and results</span><span class="chip q">Quick win: start now</span></div>
+  <h1 class="title">Map refresh should not block the screen</h1>
+  <p class="lede">Refreshing hotels on the map opens a full-screen loading modal, while changing a filter uses a light spinner. The modal stops map exploration. The fix reuses the lighter pattern so the map stays usable while results update.</p>
+
+  <section data-views data-mode="current">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="View"><button type="button" data-mode="current">Current experience</button><button type="button" data-mode="proposed">Proposed concept</button></div>
+      <span class="ctl">Try it: click <b>Search this area</b> on the map, or toggle <b>Includes breakfast</b> to compare with the filter spinner.</span>
+    </div>
+    <div class="stage">
+      <div class="stage-cap"><span data-only="current" class="tag-bad">Current</span><span data-only="proposed" class="tag-good">Proposed</span></div>
+      <div id="host"></div>
+      <p class="status-line" id="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <div id="evidence"></div>
+
+  <h2 class="sec">Notes for Product and Eng</h2>
+  <div class="notes">
+    <section class="note"><h3>What changes</h3><ul>
+      <li>No modal. The "Search this area" button shows a spinner and the label "Searching this area".</li>
+      <li>A thin progress bar runs across the top of the map. Existing pins stay in place until new ones arrive.</li>
+      <li>The list dims and the count reads "Updating results". The traveler can keep panning.</li>
+      <li>On completion the count updates and is announced to screen readers.</li>
+    </ul></section>
+    <section class="note"><h3>Why it is low risk</h3><ul>
+      <li>The filter-change spinner already exists, so this is reuse rather than a new component.</li>
+      <li>No change to the search request or response.</li>
+      <li>Register effort is 2 (code), status Ready to start.</li>
+    </ul></section>
+    <section class="note"><h3>Open questions</h3><ul>
+      <li>If the traveler pans again while a refresh is running, do we cancel and restart? The concept assumes yes.</li>
+      <li>Does a refresh that takes much longer than a few seconds need a "Still working" message? This ties to SF-230.</li>
+    </ul></section>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>
+document.getElementById('evidence').innerHTML = CJ.evidence('sf-046', 'https://longlakemanagement.slack.com/archives/C0BP5P22AMT/p1789478435997789?thread_ts=1789446031.127849&cid=C0BP5P22AMT', 'refreshing hotels opens a full-screen loading modal rather than the lighter spinner used for filter changes.');
+
+var mode = 'current', busy = false, frame, map, breakfast = false, token = 0;
+function build() {
+  var host = document.getElementById('host');
+  frame = CJ.srp(host);
+  frame.filters.innerHTML = '<button class="pill" type="button" aria-pressed="false" id="bf">Includes breakfast</button><button class="pill" type="button">Hotel rating <svg class="chev" viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button class="pill" type="button">Price <svg class="chev" viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>';
+  frame.mapEl.insertAdjacentHTML('beforeend', '<div class="map-bar" id="bar"></div><div class="map-hint"><button class="search-area" type="button" id="sa">Search this area</button></div>');
+  map = CJ.Map(frame.mapEl, { onMove: function () {} });
+  map.search(); update(false);
+  document.getElementById('sa').addEventListener('click', function () { run('map'); });
+  document.getElementById('bf').addEventListener('click', function (e) {
+    breakfast = !breakfast; e.target.setAttribute('aria-pressed', breakfast); run('filter');
+  });
+}
+function update(loading) {
+  var r = map.results().filter(function (p) { return !breakfast || p.id % 2 === 0; });
+  frame.count.innerHTML = loading ? '<span class="spin"></span> Updating results' : 'Showing <b>' + r.length + '</b> hotels';
+  if (!loading) frame.setItems(r, 12);
+  frame.items.classList.toggle('loading', !!loading);
+}
+function run(kind) {
+  if (busy && mode === 'current') return;
+  var my = ++token; busy = true;
+  var sa = document.getElementById('sa'), bar = document.getElementById('bar');
+  var say = document.getElementById('status');
+  var modalWanted = mode === 'current' && kind === 'map';
+  if (modalWanted) {
+    frame.el.insertAdjacentHTML('beforeend', '<div class="scrim" id="scrim" role="alertdialog" aria-label="Loading hotels"><div class="modal"><span class="spin"></span>Loading hotels...</div></div>');
+    say.innerHTML = '<b>Current:</b> the whole page is blocked. You cannot pan, scroll the list or change filters until it finishes.';
+  } else {
+    bar.classList.add('on'); sa.disabled = false;
+    sa.innerHTML = '<span class="spin"></span> Searching this area';
+    frame.skeleton(); frame.items.classList.add('loading');
+    frame.count.innerHTML = '<span class="spin"></span> Updating results';
+    say.innerHTML = kind === 'filter'
+      ? '<b>Existing pattern:</b> a filter change only dims the list and shows a small spinner. Nothing is blocked.'
+      : '<b>Proposed:</b> same light pattern as a filter change. The map is still draggable while results update.';
+  }
+  setTimeout(function () {
+    if (my !== token) return;
+    var s = document.getElementById('scrim'); if (s) s.remove();
+    bar.classList.remove('on'); sa.textContent = 'Search this area';
+    if (kind === 'map') map.search();
+    update(false); busy = false;
+    var n = map.results().filter(function (p) { return !breakfast || p.id % 2 === 0; }).length;
+    say.innerHTML += ' <span class="sr-only">' + n + ' hotels found</span>';
+  }, 2200);
+}
+CJ.views(function (m) { mode = m; document.getElementById('status').innerHTML = ''; });
+build();
+</script>
+</body>
+</html>

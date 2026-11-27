@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SF-016 Map type sizes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .bef .pin { font-size: 11px; line-height: 13px; font-weight: 400; padding: 3px 6px; }
+  .bef .t-name { font-size: 16px; line-height: 20px; font-weight: 600; }
+  .bef .t-meta { font-size: 13px; line-height: 16px; }
+  .bef .t-price { font-size: 15px; line-height: 18px; font-weight: 700; }
+  .bef .t-ctl { font-size: 10px; line-height: 12px; }
+  .bef .lbl { font-size: 15px; line-height: 18px; font-weight: 400; }
+  .aft .t-name { font-size: 14px; line-height: 18px; font-weight: 700; }
+  .aft .t-meta { font-size: 12px; line-height: 16px; }
+  .aft .t-price { font-size: 14px; line-height: 18px; font-weight: 700; }
+  .aft .t-ctl { font-size: 12px; line-height: 16px; font-weight: 700; }
+  .t-meta { color: var(--ink-soft); }
+  .map-zoom { gap: 0; }
+  .selcard { left: 12px; top: 12px; width: 220px; }
+</style>
+</head>
+<body>
+<header class="cj-bar"><div class="cj-bar-in"><a href="index.html">&larr; Customer Joy hotel quick wins</a><span class="pending">Evidence attached: sizes look consistent</span></div></header>
+<main class="cj-wrap">
+  <div class="chips"><span class="chip">SF-016</span><span class="chip">Web</span><span class="chip">Hotel search and results</span><span class="chip q">Quick win: start now</span></div>
+  <h1 class="title">One type scale for the whole hotel map</h1>
+  <p class="lede">The London hotel map mixes text sizes: pin prices, hotel cards, controls and place labels all use different sizes and weights. This is a spec fix, not a redesign. Every map element maps to one Egencia type token.</p>
+
+  <section data-views data-mode="current">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="View"><button type="button" data-mode="current">Current experience</button><button type="button" data-mode="proposed">Proposed spec</button></div>
+      <label class="switch"><input type="checkbox" id="spec"><span class="track"></span>Show type tokens on the map</label>
+    </div>
+    <div class="stage">
+      <div class="stage-cap"><span data-only="current" class="tag-bad">Current</span><span data-only="proposed" class="tag-good">Proposed</span></div>
+      <div id="wrap" class="bef" style="max-width:640px">
+        <div class="map" id="map" style="height:380px"></div>
+      </div>
+      <p class="status-line">Click any price pin to select a hotel and see the card.</p>
+    </div>
+  </section>
+
+  <h2 class="sec">Type mapping</h2>
+  <table class="spec">
+    <thead><tr><th>Map element</th><th>Current (observed pattern)</th><th>Proposed token</th></tr></thead>
+    <tbody>
+      <tr><td>Price on a pin</td><td>11/13 regular</td><td>200 bold (12/16)</td></tr>
+      <tr><td>District and place labels</td><td>15/18 regular</td><td>200 bold (12/16), muted color</td></tr>
+      <tr><td>Hotel name on map card</td><td>16/20 semibold</td><td>300 bold (14/18)</td></tr>
+      <tr><td>Stars, distance, review text</td><td>13/16 regular</td><td>200 regular (12/16)</td></tr>
+      <tr><td>Price on map card</td><td>15/18 bold</td><td>300 bold (14/18)</td></tr>
+      <tr><td>Controls and button labels</td><td>10/12 regular</td><td>200 bold (12/16)</td></tr>
+    </tbody>
+  </table>
+
+  <div id="evidence"></div>
+
+  <h2 class="sec">Notes for Product and Eng</h2>
+  <div class="notes">
+    <section class="note"><h3>What changes</h3><ul>
+      <li>Six map elements map to three tokens: 300 bold, 200 bold and 200 regular.</li>
+      <li>Pin text never goes below 12px.</li>
+      <li>Controls match the pin text so the map reads as one layer.</li>
+    </ul></section>
+    <section class="note"><h3>Why it is low risk</h3><ul>
+      <li>Pure CSS or token swap. No layout logic changes.</li>
+      <li>Register effort is 1 (code), tagged Quick win candidate.</li>
+    </ul></section>
+    <section class="note"><h3>Open questions</h3><ul>
+      <li>The register marks this as needing a product decision, probably on which tokens apply. The mapping above is the proposal.</li>
+      <li>The "current" sizes here are illustrative until we have the screenshot. Please verify against the Slack evidence.</li>
+    </ul></section>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>
+document.getElementById('evidence').innerHTML = CJ.evidence('sf-016', 'https://longlakemanagement.slack.com/archives/C0BP5P22AMT/p1789832530122969', 'the London hotel-map view displays inconsistent text sizes in the supplied screenshots.');
+document.getElementById('ev-note') || document.getElementById('evidence').insertAdjacentHTML('beforeend','<p id="ev-note" class="ev-src"><b>Before screenshot:</b> map and hotel card as provided by Wes (web, Kearney area). Pin prices, name, stars, distance, rating and price read as one consistent scale here, so the inconsistency in the register has not been reproduced. The register thread is in another Slack workspace and could not be checked. Treat the Current view above as illustrative until the original screenshot is seen.</p>');
+var map = CJ.Map(document.getElementById('map'), { onSelect: showCard });
+map.search();
+function showCard(h) {
+  var m = document.getElementById('map');
+  var old = m.querySelector('.selcard'); if (old) old.remove();
+  m.insertAdjacentHTML('beforeend', '<div class="map-over map-card selcard"><div class="t-name" data-spec="300 bold 14/18">' + h.name + '</div><div class="t-meta" data-spec="200 regular 12/16">' + '&#9733;'.repeat(h.stars) + ' &middot; 0.' + (2 + h.id % 7) + ' miles away</div><div class="t-price" data-spec="300 bold 14/18" style="margin-top:6px">$' + h.price + ' <span class="t-meta">per night</span></div><button class="linkbtn t-ctl" type="button" data-spec="200 bold 12/16" style="margin-top:6px">View hotel</button></div>');
+}
+document.querySelectorAll('.pin')[0] && document.querySelectorAll('.pin')[0].click();
+CJ.views(function (m) { document.getElementById('wrap').className = (m === 'current' ? 'bef' : 'aft') + (document.getElementById('spec').checked ? ' spec-on' : ''); });
+document.getElementById('spec').addEventListener('change', function (e) { document.getElementById('wrap').classList.toggle('spec-on', e.target.checked); });
+</script>
+</body>
+</html>

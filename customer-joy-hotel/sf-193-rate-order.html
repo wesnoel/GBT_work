@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SF-193 Best rate listed last</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="cj-bar"><div class="cj-bar-in"><a href="index.html">&larr; Customer Joy hotel quick wins</a><span class="pending">Evidence screenshot pending</span></div></header>
+<main class="cj-wrap">
+  <div class="chips"><span class="chip">SF-193</span><span class="chip">Web</span><span class="chip">Hotel rooms and rates</span><span class="chip c">Quick win after one check</span></div>
+  <h1 class="title">Show the best Egencia rate first, and say why</h1>
+  <p class="lede">The Egencia business rate is cheaper, more flexible and includes breakfast, yet it is listed last. Nothing communicates its value. Two options below: reorder with a tag, or tag only if the order cannot change by next week.</p>
+
+  <section data-views data-mode="current">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="View"><button type="button" data-mode="current">Current experience</button><button type="button" data-mode="a">Option A: reorder and tag</button><button type="button" data-mode="b">Option B: tag only</button></div>
+      <label class="ctl">What if the Egencia rate is&hellip;
+        <select id="scn"><option value="best">Better on everything</option><option value="cheap">Cheaper but non-refundable</option><option value="pricey">More expensive</option></select></label>
+    </div>
+    <div class="stage">
+      <div class="stage-cap"><span data-only="current" class="tag-bad">Current</span><span data-only="a b" class="tag-good">Proposed</span></div>
+      <div class="room">
+        <div class="room-head"><div class="th"></div><div><h3>Deluxe king room</h3><p>1 king bed &middot; 35 m&sup2; &middot; Free Wi-Fi &middot; Non-smoking</p></div></div>
+        <div id="rates"></div>
+      </div>
+      <div class="rule-box" data-only="a b"><b>Ranking rule.</b> A rate ranks first with a "Best value" tag only when it is equal or better than every other rate on price, cancellation and inclusions. Otherwise rates sort by lowest price, with the lowest tagged "Lowest price". Change the scenario above to see the rule respond.</div>
+    </div>
+  </section>
+
+  <div id="evidence"></div>
+
+  <h2 class="sec">Notes for Product and Eng</h2>
+  <div class="notes">
+    <section class="note"><h3>What changes</h3><ul>
+      <li>Option A reorders rates using a plain rule and adds a "Best value" tag with the reason underneath.</li>
+      <li>Option B keeps the current order and only adds the tag. It is the fallback if ordering is owned elsewhere.</li>
+      <li>When no rate clearly wins, the tag never appears, so it stays trustworthy.</li>
+    </ul></section>
+    <section class="note"><h3>Why it is quick</h3><ul>
+      <li>Option B is a presentation change on data already returned.</li>
+      <li>The rule only uses fields already shown: price, cancellation, breakfast.</li>
+      <li>Easy to test with three scenarios.</li>
+    </ul></section>
+    <section class="note"><h3>Open questions</h3><ul>
+      <li>Who owns rate ordering today? If it comes from a ranking service, Option A is not a one-week change.</li>
+      <li>Should corporate policy compliance outrank price in the rule?</li>
+      <li>Does "Best value" mean the same thing to the business as to the traveler?</li>
+    </ul></section>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>
+document.getElementById('evidence').innerHTML = CJ.evidence('sf-193', 'https://longlakemanagement.slack.com/archives/C0BP5P22AMT/p1787295900033559', 'the displayed Egencia business rate appears strictly better than the other two options but is listed last; the ordering does not communicate value.');
+var mode = 'current';
+function data() {
+  var s = document.getElementById('scn').value;
+  var egencia = { id: 'e', name: 'Egencia business rate', price: 214, refund: true, bf: true, note: 'Free cancellation until Nov 11. Breakfast included.' };
+  if (s === 'cheap') { egencia.price = 205; egencia.refund = false; egencia.note = 'Non-refundable. Breakfast included.'; }
+  if (s === 'pricey') { egencia.price = 248; egencia.note = 'Free cancellation until Nov 11. Breakfast included.'; }
+  return [
+    { id: 's', name: 'Standard rate', price: 236, refund: true, bf: false, note: 'Free cancellation until Nov 11. No breakfast.' },
+    { id: 'p', name: 'Advance purchase rate', price: 222, refund: false, bf: false, note: 'Non-refundable. No breakfast.' },
+    egencia
+  ];
+}
+function dominates(a, b) { return a.price <= b.price && (a.refund || !b.refund) && (a.bf || !b.bf); }
+function row(r, tag, reason) {
+  var t = tag === 'best' ? '<div class="best-tag"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.5 5.3l2.2 2.2L8.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Best value</div>' : tag === 'low' ? '<div class="low-tag">Lowest price</div>' : '';
+  var why = tag === 'best' ? '<div class="rd" style="color:var(--green-text);font-weight:600">Lowest price, ' + (r.refund ? 'free cancellation' : '') + ' and breakfast included</div>' : '';
+  return '<div class="rate' + (tag === 'best' ? ' best' : '') + '"><div>' + t + '<div class="rn">' + r.name + '</div><div class="rd">' + r.note + '</div>' + why + '</div><div class="rp"><b>$' + r.price + '</b><span>per night</span></div><div><button class="btn' + (tag === 'best' ? '' : ' sec') + '" type="button">Select</button></div></div>';
+}
+function render() {
+  var rates = data(), winner = null;
+  rates.forEach(function (r) { if (rates.every(function (o) { return o === r || dominates(r, o); })) winner = r; });
+  var lowest = rates.slice().sort(function (a, b) { return a.price - b.price; })[0];
+  var list = rates.slice();
+  if (mode === 'a') {
+    list.sort(function (a, b) { if (a === winner) return -1; if (b === winner) return 1; return a.price - b.price; });
+  }
+  document.getElementById('rates').innerHTML = list.map(function (r) {
+    var tag = null;
+    if (mode !== 'current') tag = r === winner ? 'best' : (!winner && r === lowest ? 'low' : null);
+    return row(r, tag);
+  }).join('');
+}
+document.getElementById('scn').addEventListener('change', render);
+CJ.views(function (m) { mode = m; render(); });
+</script>
+</body>
+</html>

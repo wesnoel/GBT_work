@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SF-181 Map search this area</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .cur-check { position: absolute; left: 10px; bottom: 10px; z-index: 6; background: rgba(255,255,255,.9); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; font-size: 11px; line-height: 14px; opacity: 0; transition: opacity .2s; }
+  .map:hover .cur-check { opacity: 1; }
+  .stale-banner { display: flex; align-items: center; gap: 10px; background: var(--orange-50); border: 1px solid var(--orange); color: var(--orange-text); border-radius: 8px; padding: 8px 10px; font-size: 14px; line-height: 18px; font-weight: 600; margin-bottom: 10px; }
+  .stale-banner .linkbtn { font-size: 14px; line-height: 18px; color: var(--orange-text); }
+  .mapctl { left: 10px; top: 10px; }
+  .states { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .st { font-size: 12px; line-height: 16px; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); }
+  .st.on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+</style>
+</head>
+<body>
+<header class="cj-bar"><div class="cj-bar-in"><a href="index.html">&larr; Customer Joy hotel quick wins</a><span class="pending">Evidence screenshot pending</span></div></header>
+<main class="cj-wrap">
+  <div class="chips"><span class="chip">SF-181</span><span class="chip">SF-099</span><span class="chip">SF-100 (related)</span><span class="chip">Web</span><span class="chip q">Quick win: design side</span></div>
+  <h1 class="title">Make "Search this area" easy to find and trust</h1>
+  <p class="lede">Travelers pan the map and nothing tells them the list is out of date. The "load new hotels when moving map" option is small, appears only on hover, and does not visibly change results. The concept makes the next step obvious and the state honest.</p>
+
+  <section data-views data-mode="current">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="View"><button type="button" data-mode="current">Current experience</button><button type="button" data-mode="proposed">Proposed concept</button></div>
+      <span class="ctl">Try it: drag the map, use the zoom buttons, or focus the map and use arrow keys.</span>
+    </div>
+    <div class="stage">
+      <div class="stage-cap"><span data-only="current" class="tag-bad">Current</span><span data-only="proposed" class="tag-good">Proposed</span></div>
+      <div id="host"></div>
+      <div class="states" id="states" data-only="proposed" aria-hidden="true"><span class="st" data-s="fresh">Results match the map</span><span class="st" data-s="stale">Map moved, results stale</span><span class="st" data-s="loading">Updating</span></div>
+      <p class="status-line" id="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <div id="evidence"></div>
+
+  <h2 class="sec">Notes for Product and Eng</h2>
+  <div class="notes">
+    <section class="note"><h3>What changes</h3><ul>
+      <li>A persistent "Search this area" pill appears as soon as the map moves, and stays until used.</li>
+      <li>A labeled switch, "Search as I move the map", replaces the hidden checkbox. It is always visible on the map.</li>
+      <li>The list shows a short stale notice so the mismatch is never silent.</li>
+      <li>With the switch on, results refresh after the traveler stops moving the map for about half a second.</li>
+    </ul></section>
+    <section class="note"><h3>Why it is low risk</h3><ul>
+      <li>Both behaviors already exist. This is visibility and labeling, plus a stale-state message.</li>
+      <li>Reuses the light loading pattern from SF-046.</li>
+      <li>Fixing the checkbox that does not update results (SF-099) is a defect fix and should ship with this.</li>
+    </ul></section>
+    <section class="note"><h3>Open questions</h3><ul>
+      <li>Should the switch default to on or off? The concept defaults to off to avoid surprise reloads, but Product should confirm.</li>
+      <li>SF-100: markers not appearing on zoom may be a data loading issue, not a design one. Eng needs to confirm.</li>
+      <li>Where does the switch live on small laptops where the map is narrow?</li>
+    </ul></section>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>
+document.getElementById('evidence').innerHTML = CJ.evidence('sf-181', 'https://longlakemanagement.slack.com/archives/C0BP5P22AMT/p1789446031127849', 'the traveler could not find "Search this area" and felt they had to load hotels in the list first; a manual refresh and a load-as-you-pan option exist but are hard to discover.');
+
+var mode = 'current', frame, map, auto = false, loading = false, timer = null, token = 0;
+var say = document.getElementById('status');
+function setState(s) {
+  document.querySelectorAll('#states .st').forEach(function (e) { e.classList.toggle('on', e.dataset.s === s); });
+}
+function overlays() {
+  var m = frame.mapEl;
+  m.querySelectorAll('.cur-check,.mapctl,.map-hint,.map-bar').forEach(function (n) { n.remove(); });
+  if (mode === 'current') {
+    m.insertAdjacentHTML('beforeend', '<label class="cur-check"><input type="checkbox" id="chk"> Load new hotels when moving map</label>');
+    document.getElementById('chk').addEventListener('change', function () {
+      say.innerHTML = '<b>Current:</b> ticking the box does nothing visible. The list keeps showing the old area.';
+    });
+  } else {
+    m.insertAdjacentHTML('beforeend',
+      '<div class="map-bar" id="bar"></div>' +
+      '<div class="map-over mapctl map-card"><label class="switch"><input type="checkbox" id="auto"><span class="track"></span>Search as I move the map</label></div>' +
+      '<div class="map-hint" id="hint" hidden><button class="search-area" type="button" id="sa">Search this area</button></div>');
+    document.getElementById('auto').checked = auto;
+    document.getElementById('auto').addEventListener('change', function (e) {
+      auto = e.target.checked;
+      say.innerHTML = auto ? '<b>Proposed:</b> results now refresh a moment after you stop moving the map.' : '<b>Proposed:</b> the map will offer a "Search this area" button when you move it.';
+      if (auto && map.isStale()) refresh();
+    });
+    document.getElementById('sa').addEventListener('click', refresh);
+  }
+}
+function banner() {
+  var stale = mode === 'proposed' && map.isStale() && !loading;
+  var old = frame.el.querySelector('.stale-banner'); if (old) old.remove();
+  if (stale) frame.count.insertAdjacentHTML('beforebegin', '<div class="stale-banner"><span>These results are for the previous map area.</span><button class="linkbtn" type="button" id="sb">Search this area</button></div>');
+  var sb = document.getElementById('sb'); if (sb) sb.addEventListener('click', refresh);
+}
+function paint() {
+  var r = map.results();
+  var stale = map.isStale();
+  frame.count.innerHTML = loading ? '<span class="spin"></span> Updating results' : 'Showing <b>' + r.length + '</b> hotels' + (mode === 'current' && stale ? '' : '');
+  if (!loading) frame.setItems(r, 12);
+  frame.items.classList.toggle('loading', loading);
+  if (mode === 'proposed') {
+    var h = document.getElementById('hint'); if (h) h.hidden = !(stale && !loading && !auto);
+    setState(loading ? 'loading' : stale ? 'stale' : 'fresh');
+    banner();
+  }
+}
+function refresh() {
+  var my = ++token; loading = true;
+  var bar = document.getElementById('bar'); if (bar) bar.classList.add('on');
+  var sa = document.getElementById('sa'); if (sa) sa.innerHTML = '<span class="spin"></span> Searching this area';
+  paint(); frame.skeleton();
+  setTimeout(function () {
+    if (my !== token) return;
+    map.search(); loading = false;
+    if (bar) bar.classList.remove('on'); if (sa) sa.textContent = 'Search this area';
+    paint();
+    say.innerHTML = '<b>Proposed:</b> ' + map.results().length + ' hotels found in this area.';
+  }, 1400);
+}
+function onMove() {
+  if (mode === 'current') {
+    say.innerHTML = '<b>Current:</b> the map moved but nothing tells you the list is for a different area.';
+    return;
+  }
+  clearTimeout(timer);
+  if (auto) { timer = setTimeout(refresh, 600); paint(); }
+  else paint();
+}
+function build() {
+  frame = CJ.srp(document.getElementById('host'));
+  frame.filters.innerHTML = '<button class="pill" type="button">All filters</button><button class="pill" type="button">Includes breakfast</button><button class="pill" type="button">Hotel rating</button><button class="pill" type="button">Price</button>';
+  map = CJ.Map(frame.mapEl, { onMove: onMove });
+  map.search();
+  overlays(); paint();
+}
+CJ.views(function (m) {
+  mode = m; say.innerHTML = '';
+  if (!map) return;
+  loading = false; token++; overlays(); paint();
+});
+build();
+</script>
+</body>
+</html>

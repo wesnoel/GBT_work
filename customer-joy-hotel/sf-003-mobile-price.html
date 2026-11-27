@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SF-003 Mobile price truncation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="cj-bar"><div class="cj-bar-in"><a href="index.html">&larr; Customer Joy hotel quick wins</a><span class="pending">Evidence screenshot pending</span></div></header>
+<main class="cj-wrap">
+  <div class="chips"><span class="chip">SF-003</span><span class="chip">Mobile app</span><span class="chip">Hotel search and results</span><span class="chip n">On hold: not reproduced</span></div>
+  <h1 class="title">Mobile hotel prices are truncated</h1>
+  <p class="lede">On small screens the discounted price sits beside the struck-through price and collapses to "US…". Travelers cannot compare hotels without opening each one. The fix gives price priority: it never truncates, and the hotel name wraps instead.</p>
+
+  <div class="callout" style="margin:20px 0 0;max-width:820px"><b style="color:var(--ink)">Status: not reproduced on mobile web.</b> A check of the Chicago results on mobile web shows prices stacked and untruncated (screenshot below). The register lists the touchpoint as Mobile app, and the "US…" text suggests a currency prefix that mobile web does not show for USD. Hypothesis, not confirmed: it happens in the native app, or only for travelers whose currency differs from the hotel's. This concept is ready to use if it reproduces.</div>
+  <section data-views data-mode="current">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="View"><button type="button" data-mode="current">Current experience</button><button type="button" data-mode="proposed">Proposed concept</button></div>
+      <label class="ctl">Screen width
+        <select id="w"><option value="320">320 (small Android)</option><option value="360">360</option><option value="375" selected>375 (iPhone)</option><option value="414">414 (large)</option></select></label>
+      <label class="ctl">Text size
+        <select id="ts"><option value="1">Default</option><option value="1.15">Large</option><option value="1.3">Largest</option></select></label>
+      <label class="ctl">Currency
+        <select id="cur"><option value="US$">US$</option><option value="CA$">CA$</option><option value="&pound;">GBP</option><option value="&euro;">EUR</option></select></label>
+      <label class="ctl">Price size
+        <select id="mag"><option value="1">Under 1,000</option><option value="2">Over 1,000</option></select></label>
+    </div>
+    <div class="stage">
+      <div class="stage-cap"><span data-only="current" class="tag-bad">Current</span><span data-only="proposed" class="tag-good">Proposed</span><span id="badge"></span></div>
+      <div class="phone-wrap">
+        <div class="phone" id="phone" style="width:375px">
+          <div class="phone-top">Nashville, TN<small>Nov 12-14 &middot; 1 room &middot; 48 hotels</small></div>
+          <div class="phone-list" id="list"></div>
+        </div>
+        <div style="max-width:380px;font-size:14px;line-height:20px;color:var(--ink-soft)">
+          <p data-only="current"><b style="color:var(--ink)">What breaks.</b> The price row has a fixed width. Once the struck-through price takes its share, the discounted price gets whatever is left and is cut off with an ellipsis. It gets worse with larger text, longer currency codes and four-digit prices.</p>
+          <p data-only="proposed"><b style="color:var(--ink)">What changes.</b> The price becomes its own right-aligned column that never shrinks. The discounted price leads, the original price sits under it. The hotel name takes the flexible space and wraps to two lines.</p>
+          <p style="margin-top:12px">Try the controls above. The badge counts prices that are cut off or overflow the card, measured live in the page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="sec">Check on mobile web</h2>
+  <div class="ev-slot"><img src="assets/sf-003-mobile-web-check.png" alt="Mobile web hotel results for Chicago. Each price shows stacked: Save percentage and struck-through price, the current price, and the price with taxes and fees. Nothing is truncated." style="max-width:340px"></div>
+  <p class="ev-src">Mobile web, Chicago, Mar 21-24. Prices read "$139" and "$192 with taxes and fees" in full. One related issue: the Feedback tab covers the right edge of the price text on the second card ("$167 with taxes and fees").</p>
+  <div id="evidence"></div>
+
+  <h2 class="sec">Notes for Product and Eng</h2>
+  <div class="notes">
+    <section class="note"><h3>What changes</h3><ul>
+      <li>Price column is <code>flex: none</code> and right-aligned. Name column flexes and clamps to 2 lines.</li>
+      <li>Discounted price is the visual anchor (tier 400 bold). Original price drops to tier 200 with a line-through.</li>
+      <li>Struck-through price gets hidden text "Original price" for screen readers.</li>
+    </ul></section>
+    <section class="note"><h3>Why it is low risk</h3><ul>
+      <li>Layout only. No data, pricing or API changes.</li>
+      <li>Register marks it Ready to start with effort 1 (code), but that was before the repro check.</li>
+      <li>Easy to test: four currencies, two price lengths, three text sizes.</li>
+    </ul></section>
+    <section class="note"><h3>Open questions</h3><ul>
+      <li>Mobile web does not reproduce it. Can anyone capture it in the native app, or with a non-USD currency? Without a repro this should not be sized.</li>
+      <li>Do we also show a "per night" caption, or keep it implied as it is today?</li>
+    </ul></section>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>
+document.getElementById('evidence').innerHTML = CJ.evidence('sf-003', 'https://longlakemanagement.slack.com/archives/C0BP5P22AMT/p1791003360652739', 'discounted prices beside struck-through prices can collapse to "US…" (Bluegreen Downtown Nashville, Sports Illustrated Resorts Nashville).');
+var HOTELS = [
+  { n: 'Bluegreen Vacations Downtown Nashville', m: '0.3 miles from center', was: 389, now: 312 },
+  { n: 'Sports Illustrated Resorts Nashville', m: '1.1 miles from center', was: 1240, now: 986 },
+  { n: 'Hampton Inn Nashville Vanderbilt', m: '1.8 miles from center', was: 214, now: 179 }
+];
+var v, mode = 'current';
+function fmt(n, big) { return (big ? n * 1.1 : n).toLocaleString('en-US', { maximumFractionDigits: 0 }); }
+function render() {
+  var cur = document.getElementById('cur').value, big = document.getElementById('mag').value === '2';
+  var list = document.getElementById('list');
+  list.innerHTML = HOTELS.map(function (h) {
+    var was = cur + fmt(big ? h.was * 5 : h.was, false), now = cur + fmt(big ? h.now * 5 : h.now, false);
+    if (mode === 'current') {
+      return '<div class="mcard cur"><div class="th"></div><div class="body"><div class="nm">' + h.n + '</div><div class="mt">' + h.m + '</div><div class="prow"><s>' + was + '</s><span class="js-price">' + now + '</span></div></div></div>';
+    }
+    return '<div class="mcard new"><div class="th"></div><div class="body"><div class="nm">' + h.n + '</div><div class="mt">' + h.m + '</div></div><div class="pcol"><span class="js-price">' + now + '</span><s><span class="sr-only">Original price </span>' + was + '</s><small>per night</small></div></div>';
+  }).join('');
+  check();
+}
+function check() {
+  var bad = 0, cards = document.querySelectorAll('.mcard');
+  document.querySelectorAll('.mcard').forEach(function (c) {
+    var p = c.querySelector('.js-price');
+    if (p.scrollWidth > p.clientWidth + 1 || p.getBoundingClientRect().right > c.getBoundingClientRect().right - 1) bad++;
+  });
+  var b = document.getElementById('badge');
+  b.className = 'trunc-badge ' + (bad ? 'bad' : 'ok');
+  b.textContent = bad ? bad + ' of ' + cards.length + ' prices cut off' : '0 of ' + cards.length + ' prices cut off';
+}
+v = CJ.views(function (m) { mode = m; render(); });
+['cur', 'mag'].forEach(function (id) { document.getElementById(id).addEventListener('change', render); });
+document.getElementById('w').addEventListener('change', function (e) { document.getElementById('phone').style.width = (+e.target.value + 20) + 'px'; check(); });
+document.getElementById('ts').addEventListener('change', function (e) { document.getElementById('phone').style.setProperty('--ts', e.target.value); check(); });
+document.getElementById('phone').style.width = '395px';
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SF-120 Rate names</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="cj-bar"><div class="cj-bar-in"><a href="index.html">&larr; Customer Joy hotel quick wins</a><span class="pending" style="color:var(--green-text)">Evidence screenshot attached</span></div></header>
+<main class="cj-wrap">
+  <div class="chips"><span class="chip">SF-120</span><span class="chip">SF-123</span><span class="chip">Web</span><span class="chip">Hotel rooms and rates</span><span class="chip c">Quick win after one check</span></div>
+  <h1 class="title">Turn raw supplier rate text into a clear room and rate</h1>
+  <p class="lede">Special rates arrive with long, uppercase supplier descriptions that mix branding, bed type, size and agent notes. Travelers cannot tell what the rate is or how it relates to the standard room. The concept shows a plain room name, key facts, a labeled rate type, and keeps the raw text one click away.</p>
+
+  <section data-views data-mode="current">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="View"><button type="button" data-mode="current">Current experience</button><button type="button" data-mode="proposed">Proposed concept</button></div>
+      <label class="ctl" data-only="proposed">Supplier data
+        <select id="dq"><option value="s">Structured fields available</option><option value="r">Raw text only (fallback)</option></select></label>
+    </div>
+    <div class="stage">
+      <div class="stage-cap"><span data-only="current" class="tag-bad">Current</span><span data-only="proposed" class="tag-good">Proposed</span></div>
+      <div class="room">
+        <div class="room-head"><div class="th"></div><div><h3>Rooms and rates</h3><p>3 options for Nov 12-14 &middot; prices per night</p></div></div>
+        <div id="rates"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="evidence"></div>
+
+  <h2 class="sec">Notes for Product and Eng</h2>
+  <div class="notes">
+    <section class="note"><h3>What changes</h3><ul>
+      <li>Room name is normalized ("Superior king room"). Bed, size, Wi-Fi and smoking move into fact chips.</li>
+      <li>Special rates get a plain label with a tooltip, using the standing link-plus-info-icon pattern. No side sheet.</li>
+      <li>"Same room as Standard rate" answers the question travelers asked in the thread.</li>
+      <li>The raw supplier text stays available under "Supplier description" for support and agents.</li>
+    </ul></section>
+    <section class="note"><h3>Why it is quick, with a check</h3><ul>
+      <li>Presentation only, if the supplier payload already exposes bed type, size and amenities.</li>
+      <li>If it does not, the fallback cleans the text and hides the rest. It is less polished but still removes the shouting and the codes.</li>
+      <li>Related prior work: the room normalizer in GBT_work.</li>
+    </ul></section>
+    <section class="note"><h3>Open questions</h3><ul>
+      <li>What fields does the supplier payload give us today? This decides structured versus fallback.</li>
+      <li>Can we say "Same room as Standard rate" reliably, or only when room codes match?</li>
+      <li>SF-168 (empty room details on negotiated rates) is a data gap that this concept cannot hide.</li>
+    </ul></section>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>
+document.getElementById('evidence').innerHTML = CJ.evidence('sf-120', 'https://longlakemanagement.slack.com/archives/C0BP5P22AMT/p1791159654181049', 'long negotiated-rate names mix branding, room dimensions and amenities without explaining the rate or its relationship to comparable rooms (also SF-123, raw supplier and agent text in room names).');
+var RATES = [
+  { raw: 'SUPERIOR ROOM 1 KING BED 35SQM FREE WIFI NONSMOKING CORP NEG RATE QHT3', title: 'Superior king room', facts: ['1 king bed', '35 m²', 'Free Wi-Fi', 'Non-smoking'], label: 'Negotiated rate', tip: 'A rate your company has agreed with this hotel. It is the same room type as the Standard rate unless noted.', same: 'Same room as Standard rate', price: 198 },
+  { raw: 'DELUXE ROOM 2 QUEEN BEDS CITY VIEW BREAKFAST INCL GOVT RATE PROOF OF ID REQ AT CHECKIN', title: 'Deluxe room, 2 queen beds', facts: ['2 queen beds', 'City view', 'Breakfast included', 'ID required at check-in'], label: 'Government rate', tip: 'A rate for eligible government travelers. The hotel may ask for ID at check-in.', same: 'Larger than Standard rate room', price: 176 },
+  { raw: 'STANDARD ROOM 1 KING BED 28SQM BEST FLEXIBLE RATE', title: 'Standard king room', facts: ['1 king bed', '28 m²'], label: 'Standard rate', tip: 'The hotel’s regular flexible rate.', same: '', price: 219 }
+];
+var mode = 'current', open = {};
+function titleCase(s) { s = s.toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); }
+function fallback(r) {
+  var clean = titleCase(r.raw.replace(/\b(CORP NEG RATE|GOVT RATE|QHT3|PROOF OF ID REQ AT CHECKIN)\b/g, '').replace(/\s+/g, ' ').trim());
+  return clean.length > 46 ? clean.slice(0, 44) + '…' : clean;
+}
+function render() {
+  var structured = !document.getElementById('dq') || document.getElementById('dq').value === 's';
+  document.getElementById('rates').innerHTML = RATES.map(function (r, i) {
+    if (mode === 'current') {
+      return '<div class="rate" style="grid-template-columns:minmax(0,1fr) 110px"><div class="raw">' + r.raw + '</div><div class="rp"><b>$' + r.price + '</b><span>per night</span></div></div>';
+    }
+    var tip = '<span class="tip-wrap"><button class="tip-link" type="button">What is this rate?</button><button class="info" type="button" aria-label="What is this rate?">i</button><span class="tip" role="tooltip">' + r.tip + '</span></span>';
+    var head, facts = '';
+    if (structured) {
+      head = '<div class="rn">' + r.title + '</div><div class="facts">' + r.facts.map(function (f) { return '<span class="fact">' + f + '</span>'; }).join('') + '</div>';
+    } else {
+      head = '<div class="rn">' + fallback(r) + '</div>';
+    }
+    var rateLine = '<div class="rd" style="margin-top:8px"><b style="color:var(--ink)">' + r.label + '</b> ' + tip + (structured && r.same ? ' &middot; ' + r.same : '') + '</div>';
+    var raw = '<div style="margin-top:6px"><button class="linkbtn" type="button" data-i="' + i + '" aria-expanded="' + !!open[i] + '">' + (open[i] ? 'Hide' : 'Show') + ' supplier description</button></div>' + (open[i] ? '<div class="raw-box">' + r.raw + '</div>' : '');
+    return '<div class="rate" style="grid-template-columns:minmax(0,1fr) 110px"><div>' + head + rateLine + raw + '</div><div class="rp"><b>$' + r.price + '</b><span>per night</span></div></div>';
+  }).join('');
+  document.querySelectorAll('.linkbtn[data-i]').forEach(function (b) {
+    b.addEventListener('click', function () { open[b.dataset.i] = !open[b.dataset.i]; render(); });
+  });
+}
+document.getElementById('dq').addEventListener('change', render);
+CJ.views(function (m) { mode = m; render(); });
+</script>
+</body>
+</html>
