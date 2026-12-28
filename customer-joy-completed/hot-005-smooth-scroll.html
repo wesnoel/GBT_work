@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOT-005: View room rates smooth scroll | Customer Joy completed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.pdp-title h2 { font-size: 28px; line-height: 36px; letter-spacing: -1px; font-weight: 700; margin: 4px 0 6px; }
+.pdp-title .crumb { font-size: 12px; line-height: 16px; color: var(--ink-soft); }
+.pdp-title .sub { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 18px; color: var(--ink-soft); flex-wrap: wrap; }
+.pdp-cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; margin-top: 16px; align-items: start; }
+.rail { display: flex; flex-direction: column; }
+.gal-main { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 150px 150px; gap: var(--g, 8px); }
+.gal-main .big { grid-row: span 2; }
+.thumbs-wrap { position: relative; margin-top: var(--tg, 8px); }
+.thumbs { display: flex; gap: var(--g, 8px); overflow: hidden; scroll-behavior: smooth; }
+.thumbs .photo { flex: none; width: 128px; height: 84px; }
+.thumbs .photo.on { outline: 2px solid var(--blue); outline-offset: -2px; }
+.gal-meas { position: absolute; z-index: 12; }
+
+.rooms { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+.room { display: grid; grid-template-columns: 150px 1fr 190px; gap: 16px; background: var(--surface); border: 1px solid var(--blue-200); border-radius: var(--radius); padding: 16px; align-items: start; }
+.r-img { height: 110px; }
+.room h3 { font-size: 18px; line-height: 24px; font-weight: 700; margin: 4px 0; }
+.room p { font-size: 14px; line-height: 20px; color: var(--ink-soft); }
+.best { font-size: 11px; line-height: 14px; font-weight: 700; color: var(--gold-text); background: var(--gold-100); padding: 1px 8px; border-radius: 999px; }
+.r-meta { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--green-text); font-weight: 600; }
+.r-meta span:last-child { color: var(--ink-soft); }
+.r-price { display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 4px; }
+.r-price b { font-size: 28px; line-height: 36px; letter-spacing: -1px; }
+.r-price span { font-size: 12px; line-height: 16px; color: var(--ink-soft); }
+.r-price .info-label { color: var(--ink); font-size: 14px; }
+
+.sticky-h { position: sticky; top: 0; z-index: 20; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: var(--surface); border-bottom: 1px solid var(--line); font-weight: 700; font-size: 14px; }
+.sticky-h .muted { font-weight: 400; color: var(--ink-faint); font-size: 12px; }
+.pdp-cols .rail { position: sticky; top: 72px; }
+</style>
+</head>
+<body>
+<div class="cj-bar"><div class="cj-bar-in">
+  <div class="crumbs"><a href="index.html">&larr; Customer Joy completed</a><span>/</span><span>PDP booking area</span></div>
+  <a href="https://amexgbt.atlassian.net/browse/EGE-657934" target="_blank" rel="noopener">EGE-657934</a>
+</div></div>
+<main class="cj-wrap">
+  <div class="chips"><span class="chip">HOT-005</span><span class="chip done">Completed</span><span class="chip">PDP booking area</span></div>
+  <h1 class="title">HOT-005: View room rates smooth scroll</h1>
+  <p class="lede">The button eases to the rates section instead of jumping.</p>
+  <div data-views data-mode="after">
+  <div class="toolbar"><div class="seg" role="group" aria-label="View"><button type="button" data-mode="before" aria-pressed="false">Before</button><button type="button" data-mode="after" aria-pressed="true">After</button></div><label class="ctl"><input type="checkbox" id="reduce-motion"> Reduce motion (OS setting)</label><button class="link" type="button" id="back-top">Back to top</button></div>
+  <div class="stage-cap" data-only="before"><span class="tag-bad">Before</span> Instant jump. Press "View room rates".</div><div class="stage-cap" data-only="after"><span class="tag-good">After</span> Eases to the rates section. Press "View room rates".</div>
+  <div class="browser"><div class="browser-top"><div class="dots"><i></i><i></i><i></i></div><div class="url">egencia.com/hotels/san-diego/marriott-san-diego-hotel-at-california-plaza#rates</div></div><div class="viewport scroll" id="vp"><div class="sticky-h" id="sticky">Marriott San Diego Hotel at California Plaza<span class="muted">Sticky header, 56px</span></div><div class="page" style="padding-top:16px"><div class="pdp-title"><div><div class="crumb">Hotels / San Diego / Marriott San Diego Hotel at California Plaza</div><h2>Marriott San Diego Hotel at California Plaza</h2><div class="sub"><span class="stars" role="img" aria-label="4-star hotel"><svg class="i fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg class="i fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg class="i fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg class="i fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><span>251 South Olive Street, San Diego, CA 90012</span><span class="rate"><b>4.5/5</b> Wonderful (2,086 reviews)</span></div></div></div><div class="pdp-cols"><div><div class="gal-main" style="grid-template-rows:110px 110px"><div class="photo big" style=""></div><div class="photo v2" style=""></div><div class="photo v3" style=""></div><div class="photo v4" style=""></div><div class="photo v5" style=""></div></div><section class="card plain" style="margin-top:16px"><h3>Overview</h3><p style="margin-top:8px;font-size:14px;line-height:20px;color:var(--ink-soft)">Steps from the Gaslamp Quarter and the convention center, with a rooftop pool, three restaurants and a 24-hour fitness center.</p></section><section class="card plain" style="margin-top:16px"><h3>Amenities</h3><p style="margin-top:8px;font-size:14px;line-height:20px;color:var(--ink-soft)">Free Wi-Fi, business center, airport shuttle, pet friendly, EV charging, concierge, laundry service.</p></section><section class="card plain" style="margin-top:16px"><h3>Location</h3><p style="margin-top:8px;font-size:14px;line-height:20px;color:var(--ink-soft)">Downtown San Diego, 0.8 miles to Moscone Convention Center, 3.1 miles to the airport.</p></section><h2 class="sec" id="rates" tabindex="-1" style="scroll-margin-top:72px">Select a room</h2><div class="rooms"><article class="room"><div class="photo r-img"></div><div class="r-body"><span class="best">Best loved experience</span><h3>King Room</h3><p>1 King Bed, 340 sq ft, mini fridge, city view.</p><div class="r-meta"><span>Free cancel before Jan 07</span><span>Egencia Business Rate</span></div></div><div class="r-price"><b>$346</b><span>per night $412 with taxes and fees</span><button class="btn sm" type="button">Select</button></div></article><article class="room"><div class="photo r-img"></div><div class="r-body"><span class="best">Best loved experience</span><h3>Double Queen Room</h3><p>2 Queen Beds, 400 sq ft, work desk.</p><div class="r-meta"><span>Free cancel before Jan 07</span><span>Egencia Business Rate</span></div></div><div class="r-price"><b>$372</b><span>per night $441 with taxes and fees</span><button class="btn sm" type="button">Select</button></div></article><article class="room"><div class="photo r-img"></div><div class="r-body"><span class="best">Best loved experience</span><h3>Executive Suite</h3><p>1 King Bed, 640 sq ft, lounge access.</p><div class="r-meta"><span>Free cancel before Jan 07</span><span>Egencia Business Rate</span></div></div><div class="r-price"><b>$489</b><span>per night $571 with taxes and fees</span><button class="btn sm" type="button">Select</button></div></article></div></div><div class="rail"><section class="card" id="actions"><h3>Actions</h3><div style="display:flex;flex-direction:column;gap:10px;margin-top:12px"><button class="btn block" type="button" id="view-rates">View room rates</button><button class="btn secondary block" type="button" id="share-btn" style="display:flex;gap:8px;align-items:center;justify-content:center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg><span id="share-label">Copy link</span></button></div></section></div></div></div><footer class="eg-footer"><div class="eg-footer-in"><nav aria-label="Footer"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookie settings</a><a href="#">Contact us</a><a href="#">Accessibility</a></nav><span>Egencia, part of American Express Global Business Travel</span></div></footer></div></div>
+  <p class="status-line" id="status" aria-live="polite"></p>
+  </div>
+  <div class="notes"><section class="note"><h3>What changes</h3><ul><li>The "View room rates" button scrolls to the "Select a room" section and eases to a stop over about 400 ms (ease-out, cubic-bezier 0.2, 0, 0, 1).</li><li>Before: the page snapped to the section instantly, like a plain anchor link, so travelers lost their place.</li><li>Reduced motion: if the traveler prefers reduced motion the page jumps instantly, no animation.</li><li>Focus moves to the "Select a room" heading so keyboard and screen reader users land there.</li></ul></section><section class="note"><h3>Open questions</h3><ul><li>A very long page can make 400 ms feel slow. Engineering can cap the duration if the rates section is far down.</li><li>Implementation hint: CSS scroll-behavior: smooth plus scroll-margin-top for the sticky header, no new component.</li></ul></section><section class="note"><h3>Handoff</h3><dl><dt>Jira</dt><dd><a href="https://amexgbt.atlassian.net/browse/EGE-657934" target="_blank" rel="noopener">EGE-657934</a></dd><dt>Epic</dt><dd>Customer Joy - Hotel-B2B</dd><dt>Also in</dt><dd>HTL: QW #12</dd></dl></section></div>
+  <div class="pager"><a href="hot-014-gallery-arrows.html">&larr; HOT-014</a><a href="hot-019-pay-online-hotspot.html">HOT-019 &rarr;</a></div>
+</main>
+<script src="app.js"></script>
+<script>
+var vp = document.getElementById('vp'), rates = document.getElementById('rates'), btn = document.getElementById('view-rates'), st = document.getElementById('status');
+function ease(t) { return 1 - Math.pow(1 - t, 3); }
+function go() {
+  var mode = v.mode(), target = rates.offsetTop - 72, start = vp.scrollTop, t0 = performance.now();
+  if (mode === 'before' || CJ.reducedMotion()) {
+    vp.scrollTop = target; rates.focus({ preventScroll: true });
+    st.innerHTML = mode === 'before' ? '<b>Before:</b> jumped in <b>0 ms</b>.' : '<b>Reduced motion:</b> jumped in <b>0 ms</b>, focus moved to the heading.';
+    return;
+  }
+  var d = 400;
+  function frame(now) {
+    var p = Math.min(1, (now - t0) / d); vp.scrollTop = start + (target - start) * ease(p);
+    if (p < 1) requestAnimationFrame(frame); else { rates.focus({ preventScroll: true }); st.innerHTML = '<b>After:</b> eased in <b>' + Math.round(now - t0) + ' ms</b>, focus moved to the heading.'; }
+  }
+  requestAnimationFrame(frame);
+}
+btn.addEventListener('click', go);
+document.getElementById('back-top').addEventListener('click', function () { vp.scrollTop = 0; st.textContent = ''; });
+var v = CJ.views(function () { vp.scrollTop = 0; st.textContent = 'Press "View room rates" in the Actions card.'; });
+</script>
+</body>
+</html>

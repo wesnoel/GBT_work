@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOT-004: Gallery thumbnail spacing | Customer Joy completed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.pdp-title h2 { font-size: 28px; line-height: 36px; letter-spacing: -1px; font-weight: 700; margin: 4px 0 6px; }
+.pdp-title .crumb { font-size: 12px; line-height: 16px; color: var(--ink-soft); }
+.pdp-title .sub { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 18px; color: var(--ink-soft); flex-wrap: wrap; }
+.pdp-cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; margin-top: 16px; align-items: start; }
+.rail { display: flex; flex-direction: column; }
+.gal-main { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 150px 150px; gap: var(--g, 8px); }
+.gal-main .big { grid-row: span 2; }
+.thumbs-wrap { position: relative; margin-top: var(--tg, 8px); }
+.thumbs { display: flex; gap: var(--g, 8px); overflow: hidden; scroll-behavior: smooth; }
+.thumbs .photo { flex: none; width: 128px; height: 84px; }
+.thumbs .photo.on { outline: 2px solid var(--blue); outline-offset: -2px; }
+.gal-meas { position: absolute; z-index: 12; }
+</style>
+</head>
+<body>
+<div class="cj-bar"><div class="cj-bar-in">
+  <div class="crumbs"><a href="index.html">&larr; Customer Joy completed</a><span>/</span><span>PDP gallery</span></div>
+  <a href="https://amexgbt.atlassian.net/browse/EGE-657933" target="_blank" rel="noopener">EGE-657933</a>
+</div></div>
+<main class="cj-wrap">
+  <div class="chips"><span class="chip">HOT-004</span><span class="chip done">Completed</span><span class="chip">PDP gallery</span></div>
+  <h1 class="title">HOT-004: Gallery thumbnail spacing</h1>
+  <p class="lede">One 8px gap between every gallery image, including the thumbnail row.</p>
+  <div data-views data-mode="after">
+  <div class="toolbar"><div class="seg" role="group" aria-label="View"><button type="button" data-mode="before" aria-pressed="false">Before</button><button type="button" data-mode="after" aria-pressed="true">After</button></div><label class="ctl"><input type="checkbox" id="meas" checked> Show spacing</label></div>
+  <div class="stage-cap" data-only="before"><span class="tag-bad">Before</span> Thumbnail row is looser than the grid above it.</div><div class="stage-cap" data-only="after"><span class="tag-good">After</span> Even 8px rhythm from the grid through the thumbnails.</div>
+  <div class="browser"><div class="browser-top"><div class="dots"><i></i><i></i><i></i></div><div class="url">egencia.com/hotels/san-diego/marriott-san-diego-hotel-at-california-plaza</div></div><div class="viewport"><header class="eg-header"><div class="eg-header-in"><a class="eg-logo" href="#" aria-label="Egencia home"><small>GBT</small><b>egencia</b></a><nav class="eg-nav" aria-label="Primary"><a href="#" >Flights</a><a href="#" aria-current="page">Hotels</a><a href="#" >Cars</a><a href="#" >Rail</a><a href="#" >Trips</a></nav><div class="eg-user"><a href="#">Help</a><span class="avatar" aria-hidden="true">SZ</span></div></div></header><div class="page"><div class="pdp-title"><div><div class="crumb">Hotels / San Diego / Marriott San Diego Hotel at California Plaza</div><h2>Marriott San Diego Hotel at California Plaza</h2><div class="sub"><span class="stars" role="img" aria-label="4-star hotel"><svg class="i fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg class="i fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg class="i fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg class="i fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><span>251 South Olive Street, San Diego, CA 90012</span><span class="rate"><b>4.5/5</b> Wonderful (2,086 reviews)</span></div></div></div><div style="margin-top:16px;position:relative" id="gal"><div class="gal-main" id="galmain"><div class="photo big" style=""><span class="cap">Main</span></div><div class="photo v2" style=""></div><div class="photo v3" style=""></div><div class="photo v4" style=""></div><div class="photo v5" style=""></div></div><div class="thumbs-wrap" id="tw"><div class="thumbs" id="thumbs"><div class="photo  on" style=""></div><div class="photo v2" style=""></div><div class="photo v3" style=""></div><div class="photo v4" style=""></div><div class="photo v5" style=""></div></div></div></div></div><footer class="eg-footer"><div class="eg-footer-in"><nav aria-label="Footer"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookie settings</a><a href="#">Contact us</a><a href="#">Accessibility</a></nav><span>Egencia, part of American Express Global Business Travel</span></div></footer></div></div>
+  <p class="status-line" id="status" aria-live="polite"></p>
+  </div>
+  <div class="notes"><section class="note"><h3>What changes</h3><ul><li>One 8px gap between every gallery image: the bento grid and the thumbnail row.</li><li>Before: the thumbnail row sat 20px under the grid and 20px between thumbnails, so the bottom looked loose.</li><li>The gap is a single spacing token, so a future gallery layout inherits it.</li></ul></section><section class="note"><h3>Open questions</h3><ul><li>The Figma After block already looked even at the bottom, so an exact value was not measured there. Confirm 8px against the spec.</li></ul></section><section class="note"><h3>Handoff</h3><dl><dt>Jira</dt><dd><a href="https://amexgbt.atlassian.net/browse/EGE-657933" target="_blank" rel="noopener">EGE-657933</a></dd><dt>Epic</dt><dd>Customer Joy - Hotel-B2B</dd></dl></section></div>
+  <div class="pager"><span></span><a href="hot-014-gallery-arrows.html">HOT-014 &rarr;</a></div>
+</main>
+<script src="app.js"></script>
+<script>
+var gal = document.getElementById('gal'), thumbs = document.getElementById('thumbs'), tw = document.getElementById('tw');
+var meas = [], show = document.getElementById('meas');
+function setMode(m) {
+  var g = m === 'before' ? '20px' : '8px';
+  gal.style.setProperty('--tg', g); thumbs.style.setProperty('--g', g);
+  document.getElementById('galmain').style.setProperty('--g', '8px');
+  draw();
+  document.getElementById('status').innerHTML = m === 'before' ? '<b>Before:</b> 8px in the grid, 20px between the grid and the thumbnails and between thumbnails.' : '<b>After:</b> 8px everywhere.';
+}
+function draw() {
+  meas.forEach(function (n) { n.remove(); }); meas = [];
+  if (!show.checked) return;
+  var mode = document.querySelector('[data-views]').dataset.mode;
+  var gap = mode === 'before' ? 20 : 8;
+  var main = document.getElementById('galmain').getBoundingClientRect(), box = gal.getBoundingClientRect();
+  var t = thumbs.children;
+  function tag(x, y, txt, bg) { var d = document.createElement('div'); d.className = 'measure'; d.textContent = txt; d.style.left = x + 'px'; d.style.top = y + 'px'; if (bg) d.style.background = bg; gal.appendChild(d); meas.push(d); }
+  tag(main.width / 2, main.height + gap / 2 - 7, gap + 'px', mode === 'before' ? 'var(--red)' : '');
+  for (var i = 0; i < t.length - 1; i++) { var r = t[i].getBoundingClientRect(); tag(r.right - box.left + gap / 2 - 12, r.top - box.top + 34, gap + 'px', mode === 'before' ? 'var(--red)' : ''); }
+}
+var views = CJ.views(setMode);
+show.addEventListener('change', draw);
+window.addEventListener('resize', draw);
+</script>
+</body>
+</html>

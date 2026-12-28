@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOT-055: Travelers per room stepper | Customer Joy completed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.form { display: grid; grid-template-columns: 1.4fr 1fr 1fr 0.8fr 1fr auto; gap: 14px; align-items: end; }
+.chev, .step { display: flex; align-items: center; gap: 4px; min-height: 40px; }
+.n { min-width: 36px; text-align: center; font-size: 18px; line-height: 24px; font-weight: 700; color: var(--ink); }
+.cb { border: 0; background: none; padding: 6px; color: var(--ink-soft); }
+.sb { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--blue); background: var(--surface); color: var(--blue); display: grid; place-items: center; padding: 0; }
+.sb:disabled { border-color: var(--line-strong); color: var(--ink-faint); cursor: not-allowed; }
+.sb:not(:disabled):hover { background: var(--blue-50); }
+</style>
+</head>
+<body>
+<div class="cj-bar"><div class="cj-bar-in">
+  <div class="crumbs"><a href="index.html">&larr; Customer Joy completed</a><span>/</span><span>Search form</span></div>
+  <a href="https://amexgbt.atlassian.net/browse/EGE-657937" target="_blank" rel="noopener">EGE-657937</a>
+</div></div>
+<main class="cj-wrap">
+  <div class="chips"><span class="chip">HOT-055</span><span class="chip done">Completed</span><span class="chip">Search form</span></div>
+  <h1 class="title">HOT-055: Travelers per room stepper</h1>
+  <p class="lede">Chevrons become a minus, count and plus stepper with limits.</p>
+  <div data-views data-mode="after">
+  <div class="toolbar"><div class="seg" role="group" aria-label="View"><button type="button" data-mode="before" aria-pressed="false">Before</button><button type="button" data-mode="after" aria-pressed="true">After</button></div></div>
+  <div class="stage-cap" data-only="before"><span class="tag-bad">Before</span> Chevrons read as a carousel, not a count.</div><div class="stage-cap" data-only="after"><span class="tag-good">After</span> Minus, count and plus with limits. Try 1 and 9.</div>
+  <div class="browser"><div class="browser-top"><div class="dots"><i></i><i></i><i></i></div><div class="url">egencia.com/hotels</div></div><div class="viewport"><header class="eg-header"><div class="eg-header-in"><a class="eg-logo" href="#" aria-label="Egencia home"><small>GBT</small><b>egencia</b></a><nav class="eg-nav" aria-label="Primary"><a href="#" >Flights</a><a href="#" aria-current="page">Hotels</a><a href="#" >Cars</a><a href="#" >Rail</a><a href="#" >Trips</a></nav><div class="eg-user"><a href="#">Help</a><span class="avatar" aria-hidden="true">SZ</span></div></div></header><div class="page"><h2 class="sec" style="margin-top:0">Find a hotel</h2><section class="card" style="max-width:980px"><div class="form"><label class="field">Destination<div class="box">San Diego, California<span></span></div></label><label class="field">Check-in<div class="box">Mar 9, 2027</div></label><label class="field">Check-out<div class="box">Mar 12, 2027</div></label><label class="field">Rooms<div class="box">1 room</div></label><div class="field" id="tpr">Travelers per room<div class="chev" id="chev" data-only="before"><button type="button" class="cb" id="cl" aria-label="Previous"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="n" id="n1">1</span><button type="button" class="cb" id="cr" aria-label="Next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="step" id="step" data-only="after" role="group" aria-label="Travelers per room"><button type="button" class="sb" id="dec" aria-label="Decrease travelers"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><output class="n" id="n2" aria-live="polite">1</output><button type="button" class="sb" id="inc" aria-label="Increase travelers"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div><div style="display:flex;align-items:flex-end"><button class="btn" type="button">Search hotels</button></div></div></section></div><footer class="eg-footer"><div class="eg-footer-in"><nav aria-label="Footer"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookie settings</a><a href="#">Contact us</a><a href="#">Accessibility</a></nav><span>Egencia, part of American Express Global Business Travel</span></div></footer></div></div>
+  <p class="status-line" id="status" aria-live="polite"></p>
+  </div>
+  <div class="notes"><section class="note"><h3>What changes</h3><ul><li>Chevrons become a minus, a count and a plus. Chevrons read as a carousel or pagination, not a count.</li><li>Limits: minimum 1, maximum 9. The minus is disabled at the minimum and the plus at the maximum.</li><li>Each button has an accessible name ("Decrease travelers", "Increase travelers") and the count is announced when it changes.</li></ul></section><section class="note"><h3>Open questions</h3><ul><li>Product to confirm the maximum of 9.</li><li>The design library has no count stepper. This one is built from the secondary icon button and should be promoted to a component if the team wants it.</li></ul></section><section class="note"><h3>Handoff</h3><dl><dt>Jira</dt><dd><a href="https://amexgbt.atlassian.net/browse/EGE-657937" target="_blank" rel="noopener">EGE-657937</a></dd><dt>Epic</dt><dd>Customer Joy - Hotel-B2B</dd></dl></section></div>
+  <div class="pager"><a href="hot-057-rail-text-size.html">&larr; HOT-057</a><a href="sf-063-brands-loyalty.html">SF-063 &rarr;</a></div>
+</main>
+<script src="app.js"></script>
+<script>
+var n = 1, MIN = 1, MAX = 9, st = document.getElementById('status');
+function render() {
+  document.getElementById('n1').textContent = n; document.getElementById('n2').textContent = n;
+  document.getElementById('dec').disabled = n <= MIN; document.getElementById('inc').disabled = n >= MAX;
+}
+function set(v) { n = Math.max(MIN, Math.min(MAX, v)); render(); st.innerHTML = '<b>' + n + '</b> traveler' + (n > 1 ? 's' : '') + ' per room' + (n === MIN ? ' (minimum)' : n === MAX ? ' (maximum)' : '') + '.'; }
+document.getElementById('dec').addEventListener('click', function () { set(n - 1); });
+document.getElementById('inc').addEventListener('click', function () { set(n + 1); });
+document.getElementById('cl').addEventListener('click', function () { set(n - 1); });
+document.getElementById('cr').addEventListener('click', function () { set(n + 1); });
+CJ.views(function () { render(); });
+</script>
+</body>
+</html>

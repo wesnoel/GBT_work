@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOT-014: Gallery thumbnail arrows | Customer Joy completed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.pdp-title h2 { font-size: 28px; line-height: 36px; letter-spacing: -1px; font-weight: 700; margin: 4px 0 6px; }
+.pdp-title .crumb { font-size: 12px; line-height: 16px; color: var(--ink-soft); }
+.pdp-title .sub { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 18px; color: var(--ink-soft); flex-wrap: wrap; }
+.pdp-cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; margin-top: 16px; align-items: start; }
+.rail { display: flex; flex-direction: column; }
+.gal-main { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 150px 150px; gap: var(--g, 8px); }
+.gal-main .big { grid-row: span 2; }
+.thumbs-wrap { position: relative; margin-top: var(--tg, 8px); }
+.thumbs { display: flex; gap: var(--g, 8px); overflow: hidden; scroll-behavior: smooth; }
+.thumbs .photo { flex: none; width: 128px; height: 84px; }
+.thumbs .photo.on { outline: 2px solid var(--blue); outline-offset: -2px; }
+.gal-meas { position: absolute; z-index: 12; }
+
+.thumbs { width: 100%; }
+.arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); display: grid; place-items: center; box-shadow: 0 2px 8px rgba(27,29,37,.2); padding: 0; }
+.arrow.l { left: 6px; } .arrow.r { right: 6px; }
+.arrow:disabled { opacity: .4; cursor: default; }
+.arrow svg { width: 14px; height: 14px; }
+</style>
+</head>
+<body>
+<div class="cj-bar"><div class="cj-bar-in">
+  <div class="crumbs"><a href="index.html">&larr; Customer Joy completed</a><span>/</span><span>PDP gallery</span></div>
+  <a href="https://amexgbt.atlassian.net/browse/EGE-657940" target="_blank" rel="noopener">EGE-657940</a>
+</div></div>
+<main class="cj-wrap">
+  <div class="chips"><span class="chip">HOT-014</span><span class="chip done">Completed</span><span class="chip">PDP gallery</span></div>
+  <h1 class="title">HOT-014: Gallery thumbnail arrows</h1>
+  <p class="lede">Small round arrows on the thumbnail strip so the fifth thumbnail can be reached.</p>
+  <div data-views data-mode="after">
+  <div class="toolbar"><div class="seg" role="group" aria-label="View"><button type="button" data-mode="before" aria-pressed="false">Before</button><button type="button" data-mode="after" aria-pressed="true">After</button></div></div>
+  <div class="stage-cap" data-only="before"><span class="tag-bad">Before</span> No arrows: the fifth thumbnail is cut off.</div><div class="stage-cap" data-only="after"><span class="tag-good">After</span> Small arrows on the strip. Try them.</div>
+  <div class="browser"><div class="browser-top"><div class="dots"><i></i><i></i><i></i></div><div class="url">egencia.com/hotels/san-diego/marriott-san-diego-hotel-at-california-plaza</div></div><div class="viewport"><header class="eg-header"><div class="eg-header-in"><a class="eg-logo" href="#" aria-label="Egencia home"><small>GBT</small><b>egencia</b></a><nav class="eg-nav" aria-label="Primary"><a href="#" >Flights</a><a href="#" aria-current="page">Hotels</a><a href="#" >Cars</a><a href="#" >Rail</a><a href="#" >Trips</a></nav><div class="eg-user"><a href="#">Help</a><span class="avatar" aria-hidden="true">SZ</span></div></div></header><div class="page"><div class="pdp-title"><div><div class="crumb">Hotels / San Diego / Marriott San Diego Hotel at California Plaza</div><h2>Marriott San Diego Hotel at California Plaza</h2><div class="sub"><span class="stars" role="img" aria-label="4-star hotel"><svg class="i fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg class="i fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg class="i fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg class="i fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><span>251 South Olive Street, San Diego, CA 90012</span><span class="rate"><b>4.5/5</b> Wonderful (2,086 reviews)</span></div></div></div><div style="margin-top:16px;position:relative" id="gal"><div class="gal-main" id="galmain"><div class="photo big" style=""><span class="cap">Main</span></div><div class="photo v2" style=""></div><div class="photo v3" style=""></div><div class="photo v4" style=""></div><div class="photo v5" style=""></div></div><div class="thumbs-wrap"><div class="thumbs" id="thumbs"><div class="photo  on" style=""></div><div class="photo v2" style=""></div><div class="photo v3" style=""></div><div class="photo v4" style=""></div><div class="photo v5" style=""></div><div class="photo " style=""></div><div class="photo v2" style=""></div><div class="photo v3" style=""></div></div><button class="arrow l" type="button" id="al" aria-label="Previous thumbnails"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow r" type="button" id="ar" aria-label="Next thumbnails"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div><footer class="eg-footer"><div class="eg-footer-in"><nav aria-label="Footer"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookie settings</a><a href="#">Contact us</a><a href="#">Accessibility</a></nav><span>Egencia, part of American Express Global Business Travel</span></div></footer></div></div>
+  <p class="status-line" id="status" aria-live="polite"></p>
+  </div>
+  <div class="notes"><section class="note"><h3>What changes</h3><ul><li>Small 28px round arrows sit on the thumbnail strip and cover less of each photo.</li><li>Arrows scroll the strip by one thumbnail. The previous arrow is disabled at the start and the next arrow at the end.</li><li>Without arrows the fifth thumbnail was cut off with no way to reach it.</li></ul></section><section class="note"><h3>Open questions</h3><ul><li>A larger main photo would also help. That is a separate change.</li><li>The Jira title says the arrows are too large, while the Figma Before block has no arrows at all. This prototype follows the Figma blocks.</li><li>Mobile image blur is HOT-043, not part of this item.</li></ul></section><section class="note"><h3>Handoff</h3><dl><dt>Jira</dt><dd><a href="https://amexgbt.atlassian.net/browse/EGE-657940" target="_blank" rel="noopener">EGE-657940</a></dd><dt>Epic</dt><dd>Customer Joy - Hotel-Marketplace</dd></dl></section></div>
+  <div class="pager"><a href="hot-004-gallery-spacing.html">&larr; HOT-004</a><a href="hot-005-smooth-scroll.html">HOT-005 &rarr;</a></div>
+</main>
+<script src="app.js"></script>
+<script>
+var th = document.getElementById('thumbs'), al = document.getElementById('al'), ar = document.getElementById('ar');
+var step = 136;
+function upd() {
+  al.disabled = th.scrollLeft <= 2; ar.disabled = th.scrollLeft + th.clientWidth >= th.scrollWidth - 2;
+  document.getElementById('status').innerHTML = th.scrollLeft <= 2 ? 'Showing thumbnails <b>1 to 5</b> of 8.' : (ar.disabled ? 'Showing the <b>last</b> thumbnails.' : 'Scrolled the strip.');
+}
+function setMode(m) { var on = m === 'after'; al.hidden = !on; ar.hidden = !on; th.style.overflowX = on ? 'hidden' : 'hidden'; if (!on) { th.scrollLeft = 0; document.getElementById('status').innerHTML = '<b>Before:</b> the fifth thumbnail is cut off and there is no way to reach it.'; } else upd(); }
+al.addEventListener('click', function () { th.scrollBy({ left: -step, behavior: 'smooth' }); });
+ar.addEventListener('click', function () { th.scrollBy({ left: step, behavior: 'smooth' }); });
+th.addEventListener('scroll', function () { if (CJ.v.mode() === 'after') upd(); });
+CJ.v = CJ.views(setMode);
+</script>
+</body>
+</html>

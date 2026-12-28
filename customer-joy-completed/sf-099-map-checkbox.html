@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SF-099: Load as map moves checkbox | Customer Joy completed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.srp-head { margin-bottom: 8px; }
+.srp-head h2 { font-size: 22px; line-height: 30px; letter-spacing: -.5px; font-weight: 700; }
+.count { font-size: 14px; line-height: 18px; color: var(--ink-soft); margin: 4px 0 14px; }
+.list { display: flex; flex-direction: column; gap: 22px; padding-top: 10px; }
+.rel { position: relative; }
+.mapcol { background: var(--blue-50); border: 1px solid var(--blue-200); border-radius: var(--radius-card); min-height: 420px; position: sticky; top: 16px; overflow: hidden; }
+
+.map { position: relative; height: 480px; border: 1px solid var(--blue-200); border-radius: var(--radius-card); overflow: hidden; background: var(--blue-50); cursor: grab; touch-action: none; }
+.map.drag { cursor: grabbing; }
+.world { position: absolute; width: 1400px; height: 1000px; left: 0; top: 0; background:
+  repeating-linear-gradient(0deg, transparent 0 79px, var(--blue-100) 79px 80px), repeating-linear-gradient(90deg, transparent 0 79px, var(--blue-100) 79px 80px); }
+.pin { position: absolute; transform: translate(-50%, -100%); background: var(--surface); border: 1px solid var(--blue); color: var(--blue-dark); font-size: 12px; line-height: 16px; font-weight: 700; padding: 2px 8px; border-radius: 999px; box-shadow: 0 2px 6px rgba(27,29,37,.15); }
+.pin.inlist { background: var(--blue); color: var(--surface); }
+.loadbox { position: absolute; left: 12px; top: 12px; z-index: 5; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 14px; line-height: 18px; display: flex; gap: 8px; align-items: center; cursor: pointer; transition: opacity .3s; }
+.loadbox input { width: 16px; height: 16px; accent-color: var(--blue); }
+.loadbox.gone { opacity: 0; pointer-events: none; }
+.loading { position: absolute; right: 12px; top: 12px; z-index: 5; background: var(--ink); color: var(--surface); font-size: 12px; line-height: 16px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+.mini2 { display: flex; justify-content: space-between; gap: 8px; background: var(--surface); border: 1px solid var(--blue-200); border-radius: var(--radius); padding: 10px 14px; font-size: 14px; line-height: 18px; }
+.mini2 span { color: var(--ink-soft); font-size: 12px; }
+.shim { opacity: .45; }
+</style>
+</head>
+<body>
+<div class="cj-bar"><div class="cj-bar-in">
+  <div class="crumbs"><a href="index.html">&larr; Customer Joy completed</a><span>/</span><span>SRP</span></div>
+  <a href="https://amexgbt.atlassian.net/browse/EGE-658899" target="_blank" rel="noopener">EGE-658899</a>
+</div></div>
+<main class="cj-wrap">
+  <div class="chips"><span class="chip">SF-099</span><span class="chip prog">In progress, expected behavior</span><span class="chip">SRP</span></div>
+  <h1 class="title">SF-099: Load as map moves checkbox</h1>
+  <p class="lede">The checkbox stays visible and moving the map updates the results.</p>
+  <div data-views data-mode="after">
+  <div class="toolbar"><div class="seg" role="group" aria-label="View"><button type="button" data-mode="before" aria-pressed="false">Before</button><button type="button" data-mode="after" aria-pressed="true">After</button></div></div>
+  <div class="stage-cap" data-only="before"><span class="tag-bad">Before</span> The checkbox fades out and has no effect.</div><div class="stage-cap" data-only="after"><span class="tag-good">After</span> The checkbox stays put and moving the map updates the list.</div>
+  <div class="browser"><div class="browser-top"><div class="dots"><i></i><i></i><i></i></div><div class="url">egencia.com/hotels/search?destination=San+Diego</div></div><div class="viewport"><header class="eg-header"><div class="eg-header-in"><a class="eg-logo" href="#" aria-label="Egencia home"><small>GBT</small><b>egencia</b></a><nav class="eg-nav" aria-label="Primary"><a href="#" >Flights</a><a href="#" aria-current="page">Hotels</a><a href="#" >Cars</a><a href="#" >Rail</a><a href="#" >Trips</a></nav><div class="eg-user"><a href="#">Help</a><span class="avatar" aria-hidden="true">SZ</span></div></div></header><div class="page"><div class="summary"><div><b>San Diego, California</b><br><span>Mar 9 to Mar 12, 2027</span></div><button class="btn secondary sm" type="button">Edit search</button></div><div class="srp-cols" style="grid-template-columns:minmax(0,420px) minmax(0,1fr)"><div><p class="count" id="count"></p><div class="list" id="list" style="gap:10px"></div></div><div class="map" id="map" tabindex="0" aria-label="Map. Drag to move."><div class="world" id="world"></div><label class="loadbox" id="loadbox"><input type="checkbox" id="load"> Load new hotels when moving map</label><div class="loading" id="loading" hidden>Updating results</div></div></div></div><footer class="eg-footer"><div class="eg-footer-in"><nav aria-label="Footer"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookie settings</a><a href="#">Contact us</a><a href="#">Accessibility</a></nav><span>Egencia, part of American Express Global Business Travel</span></div></footer></div></div>
+  <p class="status-line" id="status" aria-live="polite"></p>
+  </div>
+  <div class="notes"><section class="note"><h3>What changes</h3><ul><li>The "Load new hotels when moving map" checkbox stays visible on the map. It no longer fades out before it can be clicked.</li><li>With the box checked, dragging the map reloads the list to the hotels in view, with a short loading state and an updated count.</li><li>With the box unchecked, the map moves and the list stays put, which is the expected off behavior.</li></ul></section><section class="note"><h3>Open questions</h3><ul><li>Root cause is not confirmed: Hotel-owned, possibly in the map or search service. The ticket suggests 2 to 4 hours of investigation.</li><li>This is expected behavior from the ticket, not shipped. Before reproduces the report: the box fades away and checking it does nothing.</li></ul></section><section class="note"><h3>Handoff</h3><dl><dt>Jira</dt><dd><a href="https://amexgbt.atlassian.net/browse/EGE-658899" target="_blank" rel="noopener">EGE-658899</a></dd><dt>Epic</dt><dd>Customer Joy - Hotel-Marketplace</dd></dl></section></div>
+  <div class="pager"><a href="hot-103-zero-results.html">&larr; HOT-103</a><a href="hot-119-bed-type.html">HOT-119 &rarr;</a></div>
+</main>
+<script src="app.js"></script>
+<script>
+var SEED = 7; function rnd() { SEED = (SEED * 16807) % 2147483647; return SEED / 2147483647; }
+var NAMES = ['Gaslamp Suites', 'Bayfront Inn', 'Harbor View', 'Seaport Hotel', 'Petco Park Lodge', 'Embarcadero Plaza', 'Little Italy Hotel', 'Convention Center Inn', 'Balboa Park Hotel', 'Marina Residence', 'Old Town Lodge', 'Airport Express Inn'];
+var H = []; for (var i = 0; i < 34; i++) H.push({ n: NAMES[i % NAMES.length] + (i >= NAMES.length ? ' ' + (Math.floor(i / NAMES.length) + 1) : ''), x: 80 + rnd() * 1240, y: 70 + rnd() * 860, p: Math.round(150 + rnd() * 260) });
+var map = document.getElementById('map'), world = document.getElementById('world'), load = document.getElementById('load'), box = document.getElementById('loadbox');
+var off = { x: -300, y: -250 }, st = document.getElementById('status'), shown = [], hideT, busy = false;
+world.innerHTML = H.map(function (h, i) { return '<div class="pin" data-i="' + i + '" style="left:' + h.x + 'px;top:' + h.y + 'px">$' + h.p + '</div>'; }).join('');
+function inView() { var w = map.clientWidth, hh = map.clientHeight; return H.map(function (h, i) { return i; }).filter(function (i) { var x = H[i].x + off.x, y = H[i].y + off.y; return x > 0 && x < w && y > 0 && y < hh; }); }
+function paint(list) { shown = list; document.getElementById('list').innerHTML = list.slice(0, 7).map(function (i) { return '<div class="mini2"><div><b>' + H[i].n + '</b><br><span>San Diego, CA</span></div><b>$' + H[i].p + '</b></div>'; }).join('');
+  document.getElementById('count').textContent = 'Showing ' + list.length + ' hotel' + (list.length === 1 ? '' : 's') + (list.length > 7 ? ' (first 7 listed)' : '');
+  world.querySelectorAll('.pin').forEach(function (p) { p.classList.toggle('inlist', list.indexOf(+p.dataset.i) > -1); }); }
+function place() { world.style.transform = 'translate(' + off.x + 'px,' + off.y + 'px)'; }
+function reload() {
+  var mode = document.querySelector('[data-views]').dataset.mode;
+  if (!load.checked) { st.innerHTML = 'Box is off: the list stays as it was.'; return; }
+  if (mode === 'before') { st.innerHTML = '<b>Before:</b> the box is checked, the map moved, and the list did not change.'; return; }
+  busy = true; document.getElementById('loading').hidden = false; document.getElementById('list').classList.add('shim');
+  setTimeout(function () { paint(inView()); document.getElementById('loading').hidden = true; document.getElementById('list').classList.remove('shim'); busy = false; st.innerHTML = '<b>After:</b> the list now shows the hotels in view.'; }, 550);
+}
+var drag = null;
+map.addEventListener('pointerdown', function (e) { if (e.target.closest('.loadbox')) return; drag = { x: e.clientX - off.x, y: e.clientY - off.y }; map.classList.add('drag'); map.setPointerCapture(e.pointerId); });
+map.addEventListener('pointermove', function (e) { if (!drag) return; off.x = Math.max(map.clientWidth - 1400, Math.min(0, e.clientX - drag.x)); off.y = Math.max(map.clientHeight - 1000, Math.min(0, e.clientY - drag.y)); place(); });
+map.addEventListener('pointerup', function () { if (!drag) return; drag = null; map.classList.remove('drag'); reload(); });
+function flaky() { if (document.querySelector('[data-views]').dataset.mode !== 'before') { box.classList.remove('gone'); return; } clearTimeout(hideT); box.classList.remove('gone'); hideT = setTimeout(function () { box.classList.add('gone'); }, 1400); }
+map.addEventListener('pointermove', flaky); map.addEventListener('pointerenter', flaky);
+CJ.views(function (m) { box.classList.remove('gone'); place(); paint(inView()); st.textContent = m === 'before' ? 'Hover the map: the checkbox fades out after a moment. Check it and drag.' : 'Check the box, then drag the map.'; });
+</script>
+</body>
+</html>

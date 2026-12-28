@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOT-119: Bed type on the change page | Customer Joy completed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.td { display: flex; flex-direction: column; gap: 18px; margin-top: 8px; }
+.td .l { font-size: 16px; line-height: 22px; color: var(--ink-soft); } .td .v { font-size: 16px; line-height: 22px; color: var(--ink); }
+.td .r:first-child .v { font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="cj-bar"><div class="cj-bar-in">
+  <div class="crumbs"><a href="index.html">&larr; Customer Joy completed</a><span>/</span><span>Change page</span></div>
+  <a href="https://amexgbt.atlassian.net/browse/EGE-657942" target="_blank" rel="noopener">EGE-657942</a>
+</div></div>
+<main class="cj-wrap">
+  <div class="chips"><span class="chip">HOT-119</span><span class="chip done">Completed</span><span class="chip">Change page</span></div>
+  <h1 class="title">HOT-119: Bed type on the change page</h1>
+  <p class="lede">The legacy "Bed type: None" row is gone from Traveler details.</p>
+  <div data-views data-mode="after">
+  <div class="toolbar"><div class="seg" role="group" aria-label="View"><button type="button" data-mode="before" aria-pressed="false">Before</button><button type="button" data-mode="after" aria-pressed="true">After</button></div></div>
+  <div class="stage-cap" data-only="before"><span class="tag-bad">Before</span> "Bed type: None" can read as a room with no bed.</div><div class="stage-cap" data-only="after"><span class="tag-good">After</span> Row removed. This is what shipped.</div>
+  <div class="browser"><div class="browser-top"><div class="dots"><i></i><i></i><i></i></div><div class="url">egencia.com/trips/change/hotel/8841-2207</div></div><div class="viewport"><header class="eg-header"><div class="eg-header-in"><a class="eg-logo" href="#" aria-label="Egencia home"><small>GBT</small><b>egencia</b></a><nav class="eg-nav" aria-label="Primary"><a href="#" >Flights</a><a href="#" aria-current="page">Hotels</a><a href="#" >Cars</a><a href="#" >Rail</a><a href="#" >Trips</a></nav><div class="eg-user"><a href="#">Help</a><span class="avatar" aria-hidden="true">SZ</span></div></div></header><div class="page"><h2 class="sec" style="margin-top:0">Change booking</h2><section class="card plain" style="max-width:760px;margin-bottom:16px"><h3>Marriott San Diego Hotel at California Plaza</h3><p style="margin-top:6px;font-size:14px;line-height:20px;color:var(--ink-soft)">Mar 9 to Mar 12, 2027 &middot; 1 King Room &middot; Confirmation 8841-2207</p></section><section class="card plain" style="max-width:760px"><div style="display:flex;justify-content:space-between;align-items:flex-start"><h3 style="font-size:22px;line-height:30px;letter-spacing:-.5px">Traveler details</h3><button class="btn gold" type="button">Change</button></div><div class="td"><div class="r"><div class="l">Name</div><div class="v">Sven Zethelius</div></div><div class="r"><div class="l">Loyalty Program</div><div class="v">Marriott Bonvoy</div><div class="v">076030468</div></div><div class="r" data-only="before"><div class="l">Bed type</div><div class="v">None</div></div><div class="r"><div class="l">Special Instructions</div><div class="v">None</div></div></div></section></div><footer class="eg-footer"><div class="eg-footer-in"><nav aria-label="Footer"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookie settings</a><a href="#">Contact us</a><a href="#">Accessibility</a></nav><span>Egencia, part of American Express Global Business Travel</span></div></footer></div></div>
+  <p class="status-line" id="status" aria-live="polite"></p>
+  </div>
+  <div class="notes"><section class="note"><h3>What changes</h3><ul><li>The "Bed type" row is removed from Traveler details. "Bed type: None" read as if the room had no bed.</li><li>Bed type is a legacy field and cannot be selected since the move to MPP, so hiding it was better than relabeling it.</li><li>Loyalty program and special instructions are unchanged. Verified in the lab, including with a loyalty number, and in a production session.</li></ul></section><section class="note"><h3>Open questions</h3><ul><li>The earlier Figma sketch proposed relabeling to "Bed preference: none requested". The shipped fix removes the row instead, so that sketch is superseded.</li><li>This is on the change page, so it overlaps the larger change and cancel project.</li></ul></section><section class="note"><h3>Handoff</h3><dl><dt>Jira</dt><dd><a href="https://amexgbt.atlassian.net/browse/EGE-657942" target="_blank" rel="noopener">EGE-657942</a></dd><dt>Epic</dt><dd>Customer Joy - Hotel-Selfservice</dd><dt>PR</dt><dd>hotel-change#301</dd><dt>Also in</dt><dd>HTL: QW #17</dd></dl></section></div>
+  <div class="pager"><a href="sf-099-map-checkbox.html">&larr; SF-099</a><span></span></div>
+</main>
+<script src="app.js"></script>
+<script>
+CJ.views(function (m) { document.getElementById('status').innerHTML = m === 'before' ? '<b>Before:</b> "Bed type: None" appears under Traveler details.' : '<b>After (shipped):</b> the Bed type row is gone.'; });
+</script>
+</body>
+</html>

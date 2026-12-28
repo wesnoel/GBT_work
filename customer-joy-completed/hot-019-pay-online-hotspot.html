@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOT-019: Pay online hotspot | Customer Joy completed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.pdp-title h2 { font-size: 28px; line-height: 36px; letter-spacing: -1px; font-weight: 700; margin: 4px 0 6px; }
+.pdp-title .crumb { font-size: 12px; line-height: 16px; color: var(--ink-soft); }
+.pdp-title .sub { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 18px; color: var(--ink-soft); flex-wrap: wrap; }
+.pdp-cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; margin-top: 16px; align-items: start; }
+.rail { display: flex; flex-direction: column; }
+.gal-main { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 150px 150px; gap: var(--g, 8px); }
+.gal-main .big { grid-row: span 2; }
+.thumbs-wrap { position: relative; margin-top: var(--tg, 8px); }
+.thumbs { display: flex; gap: var(--g, 8px); overflow: hidden; scroll-behavior: smooth; }
+.thumbs .photo { flex: none; width: 128px; height: 84px; }
+.thumbs .photo.on { outline: 2px solid var(--blue); outline-offset: -2px; }
+.gal-meas { position: absolute; z-index: 12; }
+
+.rooms { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+.room { display: grid; grid-template-columns: 150px 1fr 190px; gap: 16px; background: var(--surface); border: 1px solid var(--blue-200); border-radius: var(--radius); padding: 16px; align-items: start; }
+.r-img { height: 110px; }
+.room h3 { font-size: 18px; line-height: 24px; font-weight: 700; margin: 4px 0; }
+.room p { font-size: 14px; line-height: 20px; color: var(--ink-soft); }
+.best { font-size: 11px; line-height: 14px; font-weight: 700; color: var(--gold-text); background: var(--gold-100); padding: 1px 8px; border-radius: 999px; }
+.r-meta { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--green-text); font-weight: 600; }
+.r-meta span:last-child { color: var(--ink-soft); }
+.r-price { display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 4px; }
+.r-price b { font-size: 28px; line-height: 36px; letter-spacing: -1px; }
+.r-price span { font-size: 12px; line-height: 16px; color: var(--ink-soft); }
+.r-price .info-label { color: var(--ink); font-size: 14px; }
+
+.room.one { max-width: 860px; }
+.pay-row { display: flex; align-items: center; gap: 6px; justify-content: flex-end; width: 100%; min-height: 28px; padding: 2px 0; }
+.payslot:first-of-type { width: 100%; }
+.payslot { width: 100%; }
+.pay-row .ic, .trig .ic { color: var(--blue); display: inline-grid; place-items: center; width: 24px; height: 24px; }
+.pay-row .fill { flex: 1; font-size: 11px; color: var(--ink-faint); text-align: right; }
+#payrow { cursor: pointer; }
+.trig { border: 0; background: none; padding: 0; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; min-height: 24px; }
+.trig:hover .info-label { text-decoration: underline; }
+body.areas #payrow { outline: 2px dashed var(--orange); background: var(--orange-50); }
+body.areas .trig { outline: 2px dashed var(--green); background: var(--green-50); }
+.room.one .r-price { align-items: stretch; }
+.room.one .r-price .btn { align-self: flex-end; }
+</style>
+</head>
+<body>
+<div class="cj-bar"><div class="cj-bar-in">
+  <div class="crumbs"><a href="index.html">&larr; Customer Joy completed</a><span>/</span><span>PDP booking area</span></div>
+  <a href="https://amexgbt.atlassian.net/browse/EGE-657935" target="_blank" rel="noopener">EGE-657935</a>
+</div></div>
+<main class="cj-wrap">
+  <div class="chips"><span class="chip">HOT-019</span><span class="chip done">Completed</span><span class="chip">PDP booking area</span></div>
+  <h1 class="title">HOT-019: Pay online hotspot</h1>
+  <p class="lede">Only the label and info icon open the Pay online modal, not the empty space beside it.</p>
+  <div data-views data-mode="after">
+  <div class="toolbar"><div class="seg" role="group" aria-label="View"><button type="button" data-mode="before" aria-pressed="false">Before</button><button type="button" data-mode="after" aria-pressed="true">After</button></div><label class="ctl"><input type="checkbox" id="areas"> Show click areas</label></div>
+  <div class="stage-cap" data-only="before"><span class="tag-bad">Before</span> The whole row is a click target.</div><div class="stage-cap" data-only="after"><span class="tag-good">After</span> Only "Pay online (i)" is a click target.</div>
+  <div class="browser"><div class="browser-top"><div class="dots"><i></i><i></i><i></i></div><div class="url">egencia.com/hotels/san-diego/marriott-san-diego-hotel-at-california-plaza#rates</div></div><div class="viewport"><header class="eg-header"><div class="eg-header-in"><a class="eg-logo" href="#" aria-label="Egencia home"><small>GBT</small><b>egencia</b></a><nav class="eg-nav" aria-label="Primary"><a href="#" >Flights</a><a href="#" aria-current="page">Hotels</a><a href="#" >Cars</a><a href="#" >Rail</a><a href="#" >Trips</a></nav><div class="eg-user"><a href="#">Help</a><span class="avatar" aria-hidden="true">SZ</span></div></div></header><div class="page"><h2 class="sec" style="margin-top:0">Select a room</h2><div class="rooms"><article class="room one"><div class="photo r-img"></div><div class="r-body"><span class="best">Best loved experience</span><h3>King Room</h3><p>1 King Bed, 340 sq ft, mini fridge.</p><div class="r-meta"><span>Free cancel before Jan 07</span><span>Egencia Business Rate</span></div></div><div class="r-price"><b>$346</b><span>per night $412 with taxes and fees</span><div class="payslot" data-only="before"><div class="pay-row" id="payrow" role="button" tabindex="0" aria-label="Pay online information"><span class="info-label">Pay online</span><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/></svg></span><span class="fill">(empty space is clickable)</span></div></div><div class="payslot" data-only="after"><div class="pay-row"><span class="info-group" id="paytrig"><button class="trig" type="button" id="paybtn" aria-haspopup="dialog"><span class="info-label">Pay online</span><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/></svg></span></button></span></div></div><button class="btn sm" type="button">Select</button></div></article></div></div><div class="scrim" id="modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">Pay online</h3><p>You pay Egencia when you book. The hotel does not charge your card at check-in. Rate rules and any charges for changes are shown before you confirm.</p><div class="row"><button class="btn" type="button" id="mclose">Got it</button></div></div></div></div></div>
+  <p class="status-line" id="status" aria-live="polite"></p>
+  </div>
+  <div class="notes"><section class="note"><h3>What changes</h3><ul><li>Only the "Pay online" label and the info icon open the modal.</li><li>Before: the whole row was clickable, so the pointer turned to a finger over empty space beside the label and a click there opened the modal.</li><li>The trigger keeps a 24px minimum hit area around the icon so it is still easy to hit on touch.</li><li>Same trigger as the SRP info trigger in the HTL: QW #18 work, so one fix covers both lists.</li></ul></section><section class="note"><h3>Open questions</h3><ul><li>The highlighted click areas are approximate. Engineering should confirm the exact bounds of the clickable element.</li></ul></section><section class="note"><h3>Handoff</h3><dl><dt>Jira</dt><dd><a href="https://amexgbt.atlassian.net/browse/EGE-657935" target="_blank" rel="noopener">EGE-657935</a></dd><dt>Epic</dt><dd>Customer Joy - Hotel-B2B</dd></dl></section></div>
+  <div class="pager"><a href="hot-005-smooth-scroll.html">&larr; HOT-005</a><a href="hot-054-copy-link.html">HOT-054 &rarr;</a></div>
+</main>
+<script src="app.js"></script>
+<script>
+var modal = document.getElementById('modal'), st = document.getElementById('status');
+function open() { modal.hidden = false; document.getElementById('mclose').focus(); }
+document.getElementById('payrow').addEventListener('click', function () { open(); st.innerHTML = '<b>Before:</b> clicking the empty space also opened the modal.'; });
+document.getElementById('payrow').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+document.getElementById('paybtn').addEventListener('click', function () { open(); st.innerHTML = '<b>After:</b> opened from the label and icon only.'; });
+document.getElementById('mclose').addEventListener('click', function () { modal.hidden = true; });
+modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
+document.getElementById('areas').addEventListener('change', function (e) { document.body.classList.toggle('areas', e.target.checked); });
+CJ.views(function (m) { st.textContent = 'Click in the empty space beside "Pay online", then on the label.'; });
+</script>
+</body>
+</html>

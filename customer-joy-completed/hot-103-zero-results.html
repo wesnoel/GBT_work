@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOT-103: Zero-result message | Customer Joy completed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.srp-head { margin-bottom: 8px; }
+.srp-head h2 { font-size: 22px; line-height: 30px; letter-spacing: -.5px; font-weight: 700; }
+.count { font-size: 14px; line-height: 18px; color: var(--ink-soft); margin: 4px 0 14px; }
+.list { display: flex; flex-direction: column; gap: 22px; padding-top: 10px; }
+.rel { position: relative; }
+.mapcol { background: var(--blue-50); border: 1px solid var(--blue-200); border-radius: var(--radius-card); min-height: 420px; position: sticky; top: 16px; overflow: hidden; }
+
+.mini { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--blue-200); border-radius: var(--radius); padding: 14px 18px; }
+.mini b { font-size: 16px; line-height: 22px; } .mini span { font-size: 14px; color: var(--ink-soft); }
+.empty { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 28px; text-align: center; max-width: 663px; }
+.empty h3 { font-size: 22px; line-height: 30px; letter-spacing: -.5px; font-weight: 700; }
+.empty p { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--ink-soft); }
+.empty .chips { justify-content: center; margin: 16px 0 0; gap: 8px; }
+.rm { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--blue); background: var(--blue-50); color: var(--blue-dark); border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 600; }
+.rm svg { width: 14px; height: 14px; }
+</style>
+</head>
+<body>
+<div class="cj-bar"><div class="cj-bar-in">
+  <div class="crumbs"><a href="index.html">&larr; Customer Joy completed</a><span>/</span><span>SRP</span></div>
+  <a href="https://amexgbt.atlassian.net/browse/EGE-658898" target="_blank" rel="noopener">EGE-658898</a>
+</div></div>
+<main class="cj-wrap">
+  <div class="chips"><span class="chip">HOT-103</span><span class="chip prog">In progress, expected behavior</span><span class="chip">SRP</span></div>
+  <h1 class="title">HOT-103: Zero-result message</h1>
+  <p class="lede">"No hotels match" replaces "First 0 filtered results" and the dead-end Show more button.</p>
+  <div data-views data-mode="after">
+  <div class="toolbar"><div class="seg" role="group" aria-label="View"><button type="button" data-mode="before" aria-pressed="false">Before</button><button type="button" data-mode="after" aria-pressed="true">After</button></div></div>
+  <div class="stage-cap" data-only="before"><span class="tag-bad">Before</span> Count text says "First 0 filtered results" and still offers "Show more hotels".</div><div class="stage-cap" data-only="after"><span class="tag-good">After</span> "No hotels match", with the filters named and removable.</div>
+  <div class="browser"><div class="browser-top"><div class="dots"><i></i><i></i><i></i></div><div class="url">egencia.com/hotels/search?destination=San+Diego</div></div><div class="viewport"><header class="eg-header"><div class="eg-header-in"><a class="eg-logo" href="#" aria-label="Egencia home"><small>GBT</small><b>egencia</b></a><nav class="eg-nav" aria-label="Primary"><a href="#" >Flights</a><a href="#" aria-current="page">Hotels</a><a href="#" >Cars</a><a href="#" >Rail</a><a href="#" >Trips</a></nav><div class="eg-user"><a href="#">Help</a><span class="avatar" aria-hidden="true">SZ</span></div></div></header><div class="page"><div class="summary"><div><b>San Diego, California</b><br><span>Mar 9 to Mar 12, 2027 &middot; 1 room, 1 traveler</span></div><button class="btn secondary sm" type="button">Edit search</button></div><div class="filter-row" id="filters"><button class="pill" data-f="fc" type="button" aria-pressed="true">Free cancellation</button><button class="pill" data-f="po" type="button" aria-pressed="true">Pay online</button><button class="pill" data-f="ip" type="button" aria-pressed="true">In policy rates</button></div><p class="count" id="count"></p><div class="list" id="list"></div><div id="zero-before" data-only="before"></div><div id="zero-after" data-only="after"></div></div><footer class="eg-footer"><div class="eg-footer-in"><nav aria-label="Footer"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookie settings</a><a href="#">Contact us</a><a href="#">Accessibility</a></nav><span>Egencia, part of American Express Global Business Travel</span></div></footer></div></div>
+  <p class="status-line" id="status" aria-live="polite"></p>
+  </div>
+  <div class="notes"><section class="note"><h3>What changes</h3><ul><li>With every filter on and nothing matching, the page says "No hotels match" instead of "First 0 filtered results".</li><li>The "Show more hotels" button is removed when there is nothing to show more of.</li><li>The empty state names the filters that are on and lets the traveler remove each one, so it is clear which one to relax. Try it.</li></ul></section><section class="note"><h3>Open questions</h3><ul><li>The ticket gives the copy "No hotels match". The supporting sentence and the remove chips are proposed and need Content sign-off.</li><li>Not yet confirmed shipped. This shows the expected behavior from the ticket.</li></ul></section><section class="note"><h3>Handoff</h3><dl><dt>Jira</dt><dd><a href="https://amexgbt.atlassian.net/browse/EGE-658898" target="_blank" rel="noopener">EGE-658898</a></dd><dt>Epic</dt><dd>Customer Joy - Hotel-Marketplace</dd></dl></section></div>
+  <div class="pager"><a href="hot-016-review-label.html">&larr; HOT-016</a><a href="sf-099-map-checkbox.html">SF-099 &rarr;</a></div>
+</main>
+<script src="app.js"></script>
+<script>
+var DATA = [["Marriott Marquis San Diego Marina", "$318", 1, 1, 0], ["Courtyard by Marriott San Diego Downtown", "$244", 1, 0, 1], ["Hilton San Diego Bayfront", "$342", 0, 1, 1], ["Hampton Inn San Diego Downtown", "$226", 1, 0, 1], ["Hyatt Regency Mission Bay", "$301", 0, 1, 0], ["Hotel Indigo San Diego Gaslamp", "$289", 1, 1, 0]];
+var NAMES = { fc: 'Free cancellation', po: 'Pay online', ip: 'In policy rates' };
+var on = { fc: true, po: true, ip: true }, st = document.getElementById('status');
+function visible() { return DATA.filter(function (h) { return (!on.fc || h[2]) && (!on.po || h[3]) && (!on.ip || h[4]); }); }
+function render() {
+  var list = visible(), el = document.getElementById('list'), mode = document.querySelector('[data-views]').dataset.mode;
+  el.innerHTML = list.map(function (h) { return '<article class="mini"><div><b>' + h[0] + '</b><br><span>Free cancellation &middot; ' + (h[3] ? 'Pay online' : 'Pay at hotel') + '</span></div><b>' + h[1] + '</b></article>'; }).join('');
+  var active = Object.keys(on).filter(function (k) { return on[k]; });
+  document.querySelectorAll('#filters .pill').forEach(function (p) { p.setAttribute('aria-pressed', String(on[p.dataset.f])); });
+  var cnt = document.getElementById('count');
+  var zb = document.getElementById('zero-before'), za = document.getElementById('zero-after');
+  zb.innerHTML = ''; za.innerHTML = '';
+  if (list.length === 0) {
+    if (mode === 'before') {
+      cnt.textContent = 'First 0 filtered results';
+      zb.innerHTML = '<div style="margin-top:14px;display:flex;flex-direction:column;gap:14px;align-items:flex-start"><button class="btn secondary" type="button" id="more">Show more hotels</button><div class="empty" id="nh" hidden style="text-align:left"><h3>No hotels found</h3><p>Try removing some filters.</p></div></div>';
+      document.getElementById('more').addEventListener('click', function () { document.getElementById('nh').hidden = false; st.innerHTML = '<b>Before:</b> the next screen says "No hotels found" and does not say which filter to remove.'; });
+    } else {
+      cnt.textContent = 'Showing 0 hotels';
+      za.innerHTML = '<div class="empty" role="status"><h3>No hotels match</h3><p>' + active.length + ' filter' + (active.length > 1 ? 's are' : ' is') + ' on. Remove one to see more hotels.</p><div class="chips">' +
+        active.map(function (k) { return '<button class="rm" type="button" data-k="' + k + '">' + NAMES[k] + ' ' + '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' + '<span class="sr-only">Remove filter</span></button>'; }).join('') + '</div><div style="margin-top:16px"><button class="btn secondary sm" type="button" id="clear">Clear all filters</button></div></div>';
+      za.querySelectorAll('.rm').forEach(function (b) { b.addEventListener('click', function () { on[b.dataset.k] = false; render(); }); });
+      document.getElementById('clear').addEventListener('click', function () { on = { fc: false, po: false, ip: false }; render(); });
+    }
+  } else { cnt.textContent = 'Showing ' + list.length + ' hotel' + (list.length > 1 ? 's' : ''); }
+  st.innerHTML = list.length === 0 ? (mode === 'before' ? '<b>Before:</b> "First 0 filtered results" with a "Show more hotels" button.' : '<b>After:</b> "No hotels match" with a way to relax a filter.') : '<b>' + list.length + '</b> hotel' + (list.length > 1 ? 's' : '') + ' match' + (list.length > 1 ? '' : 'es') + '.';
+}
+document.getElementById('filters').addEventListener('click', function (e) { var p = e.target.closest('.pill'); if (!p) return; on[p.dataset.f] = !on[p.dataset.f]; render(); });
+CJ.views(function () { render(); });
+</script>
+</body>
+</html>
